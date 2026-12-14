@@ -1,6 +1,7 @@
 import { FiArrowLeft, FiArrowUpRight } from "react-icons/fi";
 import { projects } from "../data/projects";
 import { usePortfolio } from "../context/PortfolioContext";
+import useReveal from "../hooks/useReveal";
 import ProjectVisual from "./ProjectVisual";
 
 function statusKey(status) {
@@ -9,12 +10,13 @@ function statusKey(status) {
 
 export default function ProjectDetail({ project }) {
   const { t } = usePortfolio();
+  const revealRef = useReveal();
   const related = projects
     .filter((item) => item.slug !== project.slug && item.category === project.category)
     .slice(0, 3);
 
   return (
-    <article className="project-detail page-container">
+    <article className="project-detail page-container" ref={revealRef}>
       <a className="back-link" href="/#projects"><FiArrowLeft aria-hidden="true" /> {t("backToWork")}</a>
       <header className="project-detail-header">
         <p className="eyebrow">{project.category} <span className="eyebrow-number">/ {project.date}</span></p>

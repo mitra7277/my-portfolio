@@ -1,4 +1,4 @@
-import { lazy, memo, Suspense, useCallback, useEffect, useState } from "react";
+import { lazy, memo, Suspense, useCallback, useEffect, useRef, useState } from "react";
 import Navbar from "./components/Navbar";
 import Hero from "./components/Hero";
 import Capabilities from "./components/Capabilities";
@@ -21,6 +21,7 @@ import NotFound from "./components/NotFound";
 import { PortfolioProvider, usePortfolio } from "./context/PortfolioContext";
 import { translations } from "./data/translations";
 import { projects } from "./data/projects";
+import useReveal from "./hooks/useReveal";
 
 const siteOrigin = "https://my-portfolio-five-flame-40.vercel.app";
 
@@ -46,6 +47,36 @@ function PageMetadata({ title, description, path, image = "/og-image.svg" }) {
 
 const HomePage = memo(function HomePage() {
   const { commercialPreview, t } = usePortfolio();
+  const revealRef = useReveal();
+  const commercialPreviewRef = useRef(null);
+  const [commercialPreviewReady, setCommercialPreviewReady] = useState(false);
+
+  useEffect(() => {
+    if (!commercialPreview || !Services || !DemoShowcase) return undefined;
+
+    const sentinel = commercialPreviewRef.current;
+    if (!sentinel) return undefined;
+
+    const preparePreview = () => setCommercialPreviewReady(true);
+    window.addEventListener("portfolio:prepare-navigation", preparePreview);
+    if (!("IntersectionObserver" in window)) {
+      preparePreview();
+      return () => window.removeEventListener("portfolio:prepare-navigation", preparePreview);
+    }
+
+    const observer = new IntersectionObserver(([entry]) => {
+      if (entry.isIntersecting) {
+        preparePreview();
+        observer.disconnect();
+      }
+    }, { rootMargin: "900px 0px" });
+    observer.observe(sentinel);
+
+    return () => {
+      observer.disconnect();
+      window.removeEventListener("portfolio:prepare-navigation", preparePreview);
+    };
+  }, [commercialPreview]);
 
   useEffect(() => {
     let observer;
@@ -98,19 +129,23 @@ const HomePage = memo(function HomePage() {
   return (
     <>
       <Navbar />
-      <main id="main-content">
+      <main id="main-content" ref={revealRef}>
         <Hero />
         <Capabilities />
         <FeaturedProjects />
         <Projects />
         {commercialPreview && Services && DemoShowcase ? (
-          <Suspense fallback={<div className="page-container preview-loading" role="status">{t("loadingPreview")}</div>}>
-            <>
-              <Services />
-              <DemoShowcase />
-              <Process />
-            </>
-          </Suspense>
+          <div className="commercial-preview-boundary" ref={commercialPreviewRef}>
+            {commercialPreviewReady ? (
+              <Suspense fallback={<div className="page-container preview-loading" role="status">{t("loadingPreview")}</div>}>
+                <>
+                  <Services />
+                  <DemoShowcase />
+                  <Process />
+                </>
+              </Suspense>
+            ) : null}
+          </div>
         ) : (
           <>
             <Process />

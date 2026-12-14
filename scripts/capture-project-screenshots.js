@@ -8,7 +8,12 @@ import { projects } from "../src/data/projects.js";
 const root = resolve(fileURLToPath(new URL("..", import.meta.url)));
 const outputDirectory = resolve(root, "public", "project-shots");
 const chromePath = process.env.CHROME_PATH || "C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe";
-const slugs = ["bizagent-ai", "novabazaar", "sky-ball"];
+const slugs = [
+  "sa-hub-service",
+  "cloud-sprint",
+  "prism-pop",
+  "neon-drift",
+];
 const browser = await chromium.launch({ headless: true, executablePath: chromePath });
 
 await mkdir(outputDirectory, { recursive: true });
@@ -26,7 +31,7 @@ try {
     const response = await page.goto(project.liveUrl, { waitUntil: "domcontentloaded", timeout: 30000 });
     assert.ok(response && response.status() < 400, `${slug} returned HTTP ${response?.status() ?? "no response"}.`);
     await page.locator("body").waitFor({ state: "visible" });
-    if (slug === "sky-ball") {
+    if (["sky-ball", "cloud-sprint", "prism-pop", "neon-drift"].includes(slug)) {
       const rejectOptional = page.getByRole("button", { name: "Reject Optional" });
       if (await rejectOptional.count()) await rejectOptional.click();
       const skipTutorial = page.getByRole("button", { name: "Skip tutorial" });

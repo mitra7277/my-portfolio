@@ -8,7 +8,7 @@ import { projects } from "../src/data/projects.js";
 import { demoIndustries, services } from "../src/data/services.js";
 
 const root = resolve(fileURLToPath(new URL("..", import.meta.url)));
-const screenshots = resolve(root, "docs", "screenshots");
+const screenshots = resolve(process.env.PORTFOLIO_SCREENSHOT_DIR || resolve(root, "docs", "screenshots"));
 const baseURL = process.env.PORTFOLIO_TEST_URL || "http://127.0.0.1:5173";
 const beforeURL = process.env.PORTFOLIO_BEFORE_URL;
 const chromePath = process.env.CHROME_PATH || "C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe";
@@ -39,6 +39,19 @@ try {
   assert.equal(response?.status(), 200, "homepage should load successfully");
   assert.match(await page.title(), /Mitranjan Kumar/);
   assert.equal(await page.locator("h1").first().isVisible(), true, "hero heading should be visible");
+  assert.equal(await page.evaluate(() => matchMedia("(prefers-reduced-motion: reduce)").matches), true);
+  if (process.env.EXPECT_COMMERCIAL_PREVIEW === "true") {
+    assert.equal(await page.locator("#services").count(), 0, "private preview sections should not load with the initial viewport");
+  }
+  assert.equal(
+    await page.locator(".hero-orbit-track-a").evaluate((element) => getComputedStyle(element).animationName),
+    "none",
+    "reduced-motion preference should disable decorative animation",
+  );
+  await page.getByRole("button", { name: "Pause decorative motion" }).click();
+  assert.equal(await page.locator(".motion-toggle").getAttribute("aria-pressed"), "true");
+  await page.getByRole("button", { name: "Resume decorative motion" }).click();
+  assert.equal(await page.locator(".motion-toggle").getAttribute("aria-pressed"), "false");
   assert.equal(await page.locator(".projects-section .project-card").count(), 0, "archive cards should wait until the project section approaches the viewport");
   await page.locator("#projects").scrollIntoViewIfNeeded();
   await page.locator(".projects-section .project-card").first().waitFor();
@@ -52,6 +65,9 @@ try {
   assert.equal((await sitemapResponse.text()).match(/<url>/g)?.length, 26, "the sitemap should include the home and every project route");
   assert.equal((await page.request.get(`${baseURL}/robots.txt`)).status(), 200, "robots.txt should be served");
   if (process.env.EXPECT_COMMERCIAL_PREVIEW === "true") {
+    await page.locator(".commercial-preview-boundary").scrollIntoViewIfNeeded();
+    await page.locator("#services").waitFor();
+    await page.locator("#pricing").waitFor();
     assert.equal(await page.locator("#services").count(), 1, "private preview should show service details");
     assert.equal(await page.locator("#pricing").count(), 1, "private preview should show draft pricing");
     await page.locator("#services").scrollIntoViewIfNeeded();
@@ -247,14 +263,14 @@ try {
     assert.ok(mobileHrefs.includes(href), `mobile navigation should include ${href}`);
   }
   await mobilePage.keyboard.press("Escape");
-  assert.equal(await mobilePage.locator("#mobile-navigation").count(), 0, "Escape should close the mobile menu");
+  await mobilePage.locator("#mobile-navigation").waitFor({ state: "detached" });
   await mobilePage.getByRole("button", { name: "Open navigation menu" }).click();
   await mobilePage.getByRole("link", { name: "Contact", exact: true }).click();
   await mobilePage.waitForFunction(() => {
     const top = document.querySelector("#contact")?.getBoundingClientRect().top;
     return location.hash === "#contact" && typeof top === "number" && top >= 60 && top <= 120;
   });
-  assert.equal(await mobilePage.locator("#mobile-navigation").count(), 0, "choosing a mobile navigation link should close the drawer");
+  await mobilePage.locator("#mobile-navigation").waitFor({ state: "detached" });
 
   await mobilePage.getByRole("button", { name: "Switch to light mode" }).click();
   assert.equal(await mobilePage.locator("html").getAttribute("data-theme"), "light");
@@ -275,9 +291,75 @@ try {
   assert.equal(mobileAxe.violations.length, 0, `mobile accessibility violations: ${mobileAxe.violations.map((item) => `${item.id}: ${item.help}`).join("; ")}`);
   assert.equal(mobileErrors.length, 0, `mobile browser errors: ${mobileErrors.join("; ")}`);
 
+  const motionContext = await browser.newContext({
+    viewport: { width: 1440, height: 1000 },
+    reducedMotion: "no-preference",
+  });
+  const motionPage = await motionContext.newPage();
+  const motionErrors = [];
+  motionPage.on("pageerror", (error) => motionErrors.push(error.message));
+  await motionPage.goto(baseURL, { waitUntil: "domcontentloaded" });
+  await motionPage.locator(".hero-section.is-in-view").waitFor();
+  assert.equal(await motionPage.evaluate(() => matchMedia("(prefers-reduced-motion: reduce)").matches), false);
+  assert.notEqual(
+    await motionPage.locator(".hero-route").evaluate((element) => getComputedStyle(element).animationName),
+    "none",
+    "decorative SVG motion should be active when motion is allowed",
+  );
+  const runningHeroAnimations = await motionPage.locator(".hero-route").evaluate((element) =>
+    element.getAnimations().some((animation) => animation.playState === "running"),
+  );
+  assert.equal(runningHeroAnimations, true, "hero orbit path should animate");
+  await motionPage.getByRole("button", { name: "Pause decorative motion" }).click();
+  assert.equal(await motionPage.locator(".hero-route").evaluate((element) => getComputedStyle(element).animationPlayState), "paused");
+  await motionPage.getByRole("button", { name: "Resume decorative motion" }).click();
+  await motionPage.locator("#projects").scrollIntoViewIfNeeded();
+  await motionPage.waitForFunction(() => !document.querySelector(".hero-section")?.classList.contains("is-in-view"));
+  assert.equal(
+    await motionPage.locator(".hero-route").evaluate((element) => getComputedStyle(element).animationPlayState),
+    "paused",
+    "decorative hero animations should pause while off-screen",
+  );
+  await motionPage.locator(".projects-section .project-card").first().waitFor();
+  const firstMotionCard = motionPage.locator(".projects-section .project-card").first();
+  await firstMotionCard.hover({ position: { x: 40, y: 40 } });
+  const hoveredCard = await firstMotionCard.evaluate((card) => ({
+    transform: getComputedStyle(card).transform,
+    imageTransform: getComputedStyle(card.querySelector(".project-visual img")).transform,
+    arrowTransform: getComputedStyle(card.querySelector(".project-arrow svg")).transform,
+  }));
+  assert.notEqual(hoveredCard.transform, "none", "project card should tilt on desktop hover");
+  assert.notEqual(hoveredCard.imageTransform, "none", "project screenshot should zoom on desktop hover");
+  assert.notEqual(hoveredCard.arrowTransform, "none", "project arrow should slide on hover");
+  await motionPage.locator("#skills").scrollIntoViewIfNeeded();
+  await motionPage.locator(".skills-section .skill-group[data-motion-reveal='visible']").first().waitFor();
+  await motionPage.getByRole("button", { name: "Work" }).click();
+  assert.equal(await motionPage.locator("#work-mega-menu").getAttribute("aria-hidden"), "false");
+  await motionPage.keyboard.press("Escape");
+  assert.equal(await motionPage.locator("#work-mega-menu").getAttribute("aria-hidden"), "true");
+  await motionPage.locator("#work-mega-menu").waitFor({ state: "detached" });
+  assert.equal(motionErrors.length, 0, `motion browser errors: ${motionErrors.join("; ")}`);
+
+  const motionMobileContext = await browser.newContext({
+    viewport: { width: 390, height: 844 },
+    reducedMotion: "no-preference",
+  });
+  const motionMobilePage = await motionMobileContext.newPage();
+  await motionMobilePage.goto(baseURL, { waitUntil: "domcontentloaded" });
+  await motionMobilePage.getByRole("button", { name: "Open navigation menu" }).click();
+  assert.equal(await motionMobilePage.locator("#mobile-navigation").getAttribute("aria-hidden"), "false");
+  assert.equal(await motionMobilePage.locator(".mobile-menu-toggle").getAttribute("aria-expanded"), "true");
+  await motionMobilePage.getByRole("button", { name: "Pause decorative motion" }).click();
+  assert.equal(await motionMobilePage.locator(".mobile-motion-toggle").getAttribute("aria-pressed"), "true");
+  await motionMobilePage.getByRole("button", { name: "Resume decorative motion" }).click();
+  await motionMobilePage.keyboard.press("Escape");
+  await motionMobilePage.locator("#mobile-navigation").waitFor({ state: "detached" });
+  await motionMobileContext.close();
+  await motionContext.close();
+
   await desktop.close();
   await mobile.close();
-  console.log("Browser QA passed: seven viewport widths, images/links, filters, navigation, project routes, theme/language, and desktop/mobile axe audits.");
+  console.log("Browser QA passed: seven viewport widths, motion/reduced-motion, all project routes, navigation, images/links, theme/language, and desktop/mobile axe audits.");
 } finally {
   await browser.close();
 }
