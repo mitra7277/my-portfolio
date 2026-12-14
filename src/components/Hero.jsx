@@ -1,209 +1,96 @@
-import { FaGithub, FaLinkedin, FaEnvelope, FaFileDownload, FaArrowDown, FaCode } from "react-icons/fa";
+import { FiArrowDownRight, FiArrowUpRight, FiDownload, FiGithub, FiLinkedin } from "react-icons/fi";
 import { personalInfo } from "../data/portfolio";
-
-const techStack = ["AI", "Machine Learning", "LLMs", "Data Science", "Python", "Full-Stack"];
+import { usePortfolio } from "../context/PortfolioContext";
 
 export default function Hero() {
+  const { t } = usePortfolio();
+
   return (
-    <section
-      id="home"
-      className="relative min-h-screen flex items-center overflow-hidden pt-20"
-    >
-      {/* Ambient background glows */}
-      <div className="absolute inset-0 grid-pattern opacity-40" />
-      <div className="absolute -top-40 -left-40 w-[36rem] h-[36rem] bg-blue-500/20 rounded-full blur-3xl animate-glow" />
-      <div className="absolute top-1/3 -right-40 w-[32rem] h-[32rem] bg-violet-500/20 rounded-full blur-3xl animate-glow [animation-delay:2s]" />
-      <div className="absolute bottom-0 left-1/4 w-[28rem] h-[28rem] bg-indigo-500/15 rounded-full blur-3xl animate-glow [animation-delay:4s]" />
-      <div className="absolute bottom-0 left-0 right-0 h-40 bg-gradient-to-b from-transparent to-bg" />
+    <section className="hero-section" id="home" aria-labelledby="hero-title">
+      <div className="hero-grid-pattern" aria-hidden="true" />
+      <div className="page-container hero-layout">
+        <div className="hero-copy">
+          <p className="eyebrow hero-eyebrow"><span className="eyebrow-dot" />{t("heroEyebrow")}</p>
+          <h1 id="hero-title">
+            Digital ideas,
+            <br />
+            built to work <span className="hero-highlight">{t("heroAccent")}</span>
+          </h1>
+          <p className="hero-lead">{t("heroLead")}</p>
+          <p className="hero-description">{t("heroDescription")}</p>
 
-      <div className="relative z-10 max-w-7xl mx-auto px-5 md:px-8 w-full">
-        <div className="grid lg:grid-cols-2 gap-16 items-center">
-          {/* Left - text content */}
-          <div className="text-center lg:text-left">
-            <div className="animate-fade-up">
-              <span className="inline-flex items-center gap-2 px-5 py-2 rounded-full glass-card text-sm md:text-base text-text-muted mb-8">
-                <span className="relative flex h-2.5 w-2.5">
-                  <span className="absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75 animate-ping" />
-                  <span className="relative inline-flex w-2.5 h-2.5 rounded-full bg-emerald-400" />
-                </span>
-                Open to opportunities
-              </span>
-            </div>
-
-            <h1
-              className="text-5xl sm:text-6xl md:text-7xl font-extrabold text-white leading-[1.1] mb-6 animate-fade-up tracking-tight"
-              style={{ animationDelay: "0.15s" }}
-            >
-              {personalInfo.name}
-            </h1>
-
-            <p
-              className="text-2xl md:text-3xl font-bold text-text-muted mb-4 animate-fade-up"
-              style={{ animationDelay: "0.3s" }}
-            >
-              <span className="gradient-text">{personalInfo.role}</span>
-            </p>
-
-            <p
-              className="text-text-muted text-lg md:text-xl max-w-xl mx-auto lg:mx-0 mb-10 leading-relaxed animate-fade-up"
-              style={{ animationDelay: "0.5s" }}
-            >
-              {personalInfo.tagline}
-            </p>
-
-            {/* Tech stack pills */}
-            <div
-              className="flex flex-wrap items-center justify-center lg:justify-start gap-3 mb-10 animate-fade-up"
-              style={{ animationDelay: "0.55s" }}
-            >
-              {techStack.map((tech) => (
-                <span key={tech} className="tech-pill">
-                  {tech}
-                </span>
-              ))}
-            </div>
-
-            {/* Action buttons */}
-            <div
-              className="flex flex-wrap items-center justify-center lg:justify-start gap-4 mb-10 animate-fade-up"
-              style={{ animationDelay: "0.6s" }}
-            >
-              <a
-                href="#projects"
-                className="inline-flex items-center gap-2 px-8 py-4 rounded-xl bg-gradient-to-r from-blue-500 to-violet-500 text-black font-bold text-lg hover:shadow-2xl hover:shadow-blue-500/30 transition-all hover:-translate-y-1 hover:scale-[1.02]"
-              >
-                View Projects
-              </a>
-              <a
-                href={personalInfo.resumeUrl}
-                download
-                className="inline-flex items-center gap-2 px-8 py-4 rounded-xl glass-card font-bold text-lg text-white hover:border-blue-400/60 hover:-translate-y-1 hover:scale-[1.02] transition-all"
-              >
-                <FaFileDownload />
-                Download Resume
-              </a>
-            </div>
-
-            {/* Social buttons */}
-            <div
-              className="flex items-center justify-center lg:justify-start gap-4 animate-fade-up"
-              style={{ animationDelay: "0.7s" }}
-            >
-              <a
-                href={personalInfo.github}
-                target="_blank"
-                rel="noreferrer"
-                className="w-12 h-12 flex items-center justify-center rounded-xl glass-card text-text-muted hover:text-white hover:border-blue-400/60 hover:-translate-y-1 hover:scale-110 transition-all"
-                aria-label="GitHub"
-              >
-                <FaGithub size={22} />
-              </a>
-              <a
-                href={personalInfo.linkedin}
-                target="_blank"
-                rel="noreferrer"
-                className="w-12 h-12 flex items-center justify-center rounded-xl glass-card text-text-muted hover:text-white hover:border-blue-400/60 hover:-translate-y-1 hover:scale-110 transition-all"
-                aria-label="LinkedIn"
-              >
-                <FaLinkedin size={22} />
-              </a>
-              <a
-                href={personalInfo.leetcode}
-                target="_blank"
-                rel="noreferrer"
-                className="w-12 h-12 flex items-center justify-center rounded-xl glass-card text-text-muted hover:text-white hover:border-blue-400/60 hover:-translate-y-1 hover:scale-110 transition-all"
-                aria-label="LeetCode"
-              >
-                <FaCode size={22} />
-              </a>
-              <a
-                href={"mailto:" + personalInfo.email}
-                className="w-12 h-12 flex items-center justify-center rounded-xl glass-card text-text-muted hover:text-white hover:border-blue-400/60 hover:-translate-y-1 hover:scale-110 transition-all"
-                aria-label="Email"
-              >
-                <FaEnvelope size={22} />
-              </a>
-            </div>
+          <div className="hero-actions">
+            <a className="button button-primary" href="/#projects">
+              {t("exploreWork")} <FiArrowDownRight aria-hidden="true" />
+            </a>
+            <a className="button button-secondary" href="/#contact">
+              {t("startProject")} <FiArrowUpRight aria-hidden="true" />
+            </a>
           </div>
 
-          {/* Right - code window */}
-          <div className="hidden lg:block animate-fade-in" style={{ animationDelay: "0.5s" }}>
-            <div className="relative animate-float">
-              <div className="absolute inset-0 bg-gradient-to-r from-blue-500 to-violet-500 rounded-2xl blur-3xl opacity-20" />
-              <div className="relative glass-card rounded-2xl overflow-hidden shadow-2xl shadow-black/50">
-                {/* Window header */}
-                <div className="flex items-center gap-2 px-5 py-4 border-b border-slate-800 bg-black/40">
-                  <span className="w-3 h-3 rounded-full bg-red-500/80" />
-                  <span className="w-3 h-3 rounded-full bg-yellow-500/80" />
-                  <span className="w-3 h-3 rounded-full bg-green-500/80" />
-                  <span className="ml-3 text-sm font-mono text-text-muted">
-                    profile.ts
-                  </span>
-                </div>
-
-                {/* Code content */}
-                <div className="p-8 font-mono text-base leading-relaxed">
-                  <p className="text-text-muted">
-                    <span className="text-accent">const</span>{" "}
-                    <span className="text-primary">developer</span> = {"{"}
-                  </p>
-                  <p className="pl-6 text-text">
-                    name: <span className="text-emerald-400">"Mitranjan Kumar"</span>,
-                  </p>
-                  <p className="pl-6 text-text">
-                    role:{" "}
-                    <span className="text-emerald-400">
-                      "AI / ML Engineer"
-                    </span>,
-                  </p>
-                  <p className="pl-6 text-text">
-                    interests: [
-                    <span className="text-emerald-400">"AI"</span>,{" "}
-                    <span className="text-emerald-400">"ML"</span>,{" "}
-                    <span className="text-emerald-400">"LLMs"</span>,
-                  </p>
-                  <p className="pl-6 text-text">
-                    &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
-                    <span className="text-emerald-400">"Full-Stack"</span>],
-                  </p>
-                  <p className="pl-6 text-text">
-                    education:{" "}
-                    <span className="text-emerald-400">
-                      "B.Tech CSE"
-                    </span>,
-                  </p>
-                  <p className="pl-6 text-text">
-                    currently:{" "}
-                    <span className="text-emerald-400">
-                      "Building with AI & Code"
-                    </span>,
-                  </p>
-                  <p className="text-text-muted">{"};"}</p>
-                  <p className="mt-4 text-text-muted">
-                    <span className="text-primary">export</span>{" "}
-                    <span className="text-primary">default</span> developer;
-                  </p>
-                  <p className="mt-4 text-text-muted">
-                    <span className="text-accent">// Building production-grade solutions</span>
-                  </p>
-                  <p className="text-text-muted">
-                    <span className="text-text">{" >"}</span>
-                    <span className="animate-blink text-primary">▊</span>
-                  </p>
-                </div>
-              </div>
-            </div>
+          <div className="hero-links">
+            <a href={personalInfo.resumeUrl} download>
+              <FiDownload aria-hidden="true" /> {t("downloadResume")}
+            </a>
+            <span className="hero-link-divider" aria-hidden="true" />
+            <a href={personalInfo.github} target="_blank" rel="noreferrer">
+              <FiGithub aria-hidden="true" /> GitHub
+            </a>
+            <a href={personalInfo.linkedin} target="_blank" rel="noreferrer">
+              <FiLinkedin aria-hidden="true" /> LinkedIn
+            </a>
           </div>
         </div>
-      </div>
 
-      {/* Scroll indicator */}
-      <a
-        href="#about"
-        className="absolute bottom-6 left-1/2 -translate-x-1/2 text-text-muted hover:text-primary transition-colors animate-bounce"
-        aria-label="Scroll to about"
-      >
-        <FaArrowDown size={20} />
+        <div className="hero-art-wrap">
+          <div className="hero-art" role="img" aria-label="Abstract illustration of connected digital building blocks">
+            <div className="hero-art-topline">
+              <span>MK / DIGITAL STUDIO</span>
+              <span>01 — 04</span>
+            </div>
+            <svg className="hero-orbit" viewBox="0 0 640 560" aria-hidden="true">
+              <defs>
+                <linearGradient id="orbitLine" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0" stopColor="#c8fa75" stopOpacity=".9" />
+                  <stop offset="1" stopColor="#c8fa75" stopOpacity=".08" />
+                </linearGradient>
+                <radialGradient id="orbitCore">
+                  <stop offset="0" stopColor="#c8fa75" stopOpacity=".28" />
+                  <stop offset="1" stopColor="#c8fa75" stopOpacity="0" />
+                </radialGradient>
+              </defs>
+              <circle cx="330" cy="275" r="220" fill="url(#orbitCore)" />
+              <ellipse cx="330" cy="275" rx="236" ry="92" fill="none" stroke="url(#orbitLine)" strokeWidth="1.5" transform="rotate(-28 330 275)" />
+              <ellipse cx="330" cy="275" rx="176" ry="222" fill="none" stroke="rgba(245,245,247,.16)" strokeWidth="1" transform="rotate(32 330 275)" />
+              <path d="M75 354C173 263 240 401 332 276s141-97 232-168" fill="none" stroke="#c8fa75" strokeWidth="2" strokeDasharray="3 9" />
+              <circle cx="331" cy="276" r="18" fill="#c8fa75" />
+              <circle cx="331" cy="276" r="7" fill="#0a0b10" />
+              <circle cx="111" cy="319" r="6" fill="#f5f5f7" />
+              <circle cx="529" cy="142" r="8" fill="#c8fa75" />
+              <circle cx="430" cy="458" r="5" fill="#f5f5f7" />
+            </svg>
+            <div className="hero-art-card hero-art-card-a">
+              <span className="card-index">01</span>
+              <span>IDEA → INTERFACE</span>
+            </div>
+            <div className="hero-art-card hero-art-card-b">
+              <span className="card-index">02</span>
+              <span>BUILD → REFINE</span>
+            </div>
+            <div className="hero-art-caption">
+              <span className="hero-caption-mark">↗</span>
+              <span>Small details.<br />Useful outcomes.</span>
+            </div>
+            <div className="hero-art-footer">
+              <span>WEB / AI / PRODUCT</span>
+              <span>MEERUT, INDIA</span>
+            </div>
+          </div>
+          <p className="visual-caption">An original abstract illustration — not a product screenshot.</p>
+        </div>
+      </div>
+      <a className="hero-scroll" href="/#capabilities">
+        <span className="scroll-line" aria-hidden="true" /> {t("scrollForWork")}
       </a>
     </section>
   );

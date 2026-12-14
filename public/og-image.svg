@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" role="img" aria-labelledby="title description">
+  <title id="title">Mitranjan Kumar — Web Developer</title>
+  <desc id="description">Abstract lime orbit illustration on a dark background with web development, AI automation, and digital products.</desc>
+  <defs>
+    <radialGradient id="glow">
+      <stop offset="0" stop-color="#c8fa75" stop-opacity=".2"/>
+      <stop offset="1" stop-color="#c8fa75" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="line" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#c8fa75"/>
+      <stop offset="1" stop-color="#c8fa75" stop-opacity=".1"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="630" fill="#0b0d0b"/>
+  <circle cx="850" cy="320" r="290" fill="url(#glow)"/>
+  <g fill="none" stroke="#c8fa75" stroke-opacity=".15">
+    <path d="M0 78h1200M0 156h1200M0 234h1200M0 312h1200M0 390h1200M0 468h1200M0 546h1200"/>
+    <path d="M80 0v630M160 0v630M240 0v630M320 0v630M400 0v630M480 0v630M560 0v630M640 0v630M720 0v630M800 0v630M880 0v630M960 0v630M1040 0v630M1120 0v630"/>
+  </g>
+  <text x="88" y="130" fill="#c8fa75" font-family="monospace" font-size="18" letter-spacing="3">INDEPENDENT WEB DEVELOPER · AI AUTOMATION BUILDER</text>
+  <text x="82" y="275" fill="#f0f1e8" font-family="Arial, sans-serif" font-size="78" font-weight="500" letter-spacing="-5">Digital ideas,</text>
+  <text x="82" y="365" fill="#f0f1e8" font-family="Arial, sans-serif" font-size="78" font-weight="500" letter-spacing="-5">built to work</text>
+  <text x="82" y="462" fill="#c8fa75" font-family="Georgia, serif" font-size="86" font-style="italic">beautifully.</text>
+  <g fill="none" stroke="url(#line)" stroke-width="2">
+    <ellipse cx="889" cy="330" rx="236" ry="92" transform="rotate(-28 889 330)"/>
+    <ellipse cx="889" cy="330" rx="176" ry="222" transform="rotate(32 889 330)"/>
+    <path d="M635 410C733 319 800 457 892 332s141-97 232-168" stroke-dasharray="3 9"/>
+  </g>
+  <circle cx="890" cy="331" r="18" fill="#c8fa75"/>
+  <circle cx="890" cy="331" r="7" fill="#0b0d0b"/>
+  <text x="88" y="575" fill="#a4aaa0" font-family="monospace" font-size="16" letter-spacing="2">WEB / AI / PRODUCT · MEERUT, INDIA</text>
+</svg>

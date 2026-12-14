@@ -1,77 +1,216 @@
-import { useEffect, useState } from "react";
-import { FaArrowUp } from "react-icons/fa";
+import { lazy, memo, Suspense, useCallback, useEffect, useState } from "react";
 import Navbar from "./components/Navbar";
 import Hero from "./components/Hero";
-import About from "./components/About";
-import Experience from "./components/Experience";
-import Skills from "./components/Skills";
+import Capabilities from "./components/Capabilities";
+import FeaturedProjects from "./components/FeaturedProjects";
 import Projects from "./components/Projects";
+const commercialPreviewEnabled = import.meta.env.VITE_ENABLE_COMMERCIAL_PREVIEW === "true";
+const Services = commercialPreviewEnabled ? lazy(() => import("./components/Services")) : null;
+const DemoShowcase = commercialPreviewEnabled ? lazy(() => import("./components/DemoShowcase")) : null;
+import Process from "./components/Process";
+import About from "./components/About";
+import Skills from "./components/Skills";
+import Experience from "./components/Experience";
 import EducationCertifications from "./components/EducationCertifications";
+const PricingEstimator = commercialPreviewEnabled ? lazy(() => import("./components/PricingEstimator")) : null;
+import FAQ from "./components/FAQ";
 import Contact from "./components/Contact";
 import Footer from "./components/Footer";
+import ProjectDetail from "./components/ProjectDetail";
+import NotFound from "./components/NotFound";
+import { PortfolioProvider, usePortfolio } from "./context/PortfolioContext";
+import { translations } from "./data/translations";
+import { projects } from "./data/projects";
 
-function ScrollProgress() {
-  const [progress, setProgress] = useState(0);
+const siteOrigin = "https://my-portfolio-five-flame-40.vercel.app";
+
+function PageMetadata({ title, description, path, image = "/og-image.svg" }) {
+  useEffect(() => {
+    document.title = title;
+    const canonical = document.querySelector('link[rel="canonical"]');
+    if (canonical) canonical.href = `${siteOrigin}${path}`;
+    const descriptionMeta = document.querySelector('meta[name="description"]');
+    if (descriptionMeta) descriptionMeta.content = description;
+    const ogTitle = document.querySelector('meta[property="og:title"]');
+    if (ogTitle) ogTitle.content = title;
+    const ogDescription = document.querySelector('meta[property="og:description"]');
+    if (ogDescription) ogDescription.content = description;
+    const ogUrl = document.querySelector('meta[property="og:url"]');
+    if (ogUrl) ogUrl.content = `${siteOrigin}${path}`;
+    const ogImage = document.querySelector('meta[property="og:image"]');
+    if (ogImage) ogImage.content = `${siteOrigin}${image}`;
+  }, [description, image, path, title]);
+
+  return null;
+}
+
+const HomePage = memo(function HomePage() {
+  const { commercialPreview, t } = usePortfolio();
 
   useEffect(() => {
-    const onScroll = () => {
-      const total = document.documentElement.scrollHeight - window.innerHeight;
-      setProgress(total > 0 ? (window.scrollY / total) * 100 : 0);
+    let observer;
+    let timeoutId;
+
+    const scrollToHash = () => {
+      observer?.disconnect();
+      window.clearTimeout(timeoutId);
+      const id = window.location.hash.slice(1);
+      if (!id) return;
+      if (id !== "home" && id !== "projects") {
+        window.dispatchEvent(new Event("portfolio:prepare-navigation"));
+      }
+
+      const scrollWhenAvailable = () => {
+        const target = document.getElementById(id);
+        if (!target) return false;
+        const projects = document.getElementById("projects");
+        if (
+          id !== "home" &&
+          id !== "projects" &&
+          projects?.dataset.cardsReady !== "true"
+        ) return false;
+        requestAnimationFrame(() => target.scrollIntoView({ block: "start" }));
+        observer?.disconnect();
+        observer = undefined;
+        window.clearTimeout(timeoutId);
+        return true;
+      };
+
+      if (!scrollWhenAvailable()) {
+        observer = new MutationObserver(scrollWhenAvailable);
+        observer.observe(document.getElementById("main-content") || document.body, {
+          childList: true,
+          subtree: true,
+        });
+        timeoutId = window.setTimeout(() => observer?.disconnect(), 3000);
+      }
     };
-    window.addEventListener("scroll", onScroll);
-    onScroll();
-    return () => window.removeEventListener("scroll", onScroll);
+
+    window.addEventListener("hashchange", scrollToHash);
+    scrollToHash();
+    return () => {
+      window.removeEventListener("hashchange", scrollToHash);
+      observer?.disconnect();
+      window.clearTimeout(timeoutId);
+    };
   }, []);
 
   return (
-    <div className="fixed top-0 left-0 right-0 h-0.5 z-[60] bg-transparent">
-      <div
-        className="h-full bg-gradient-to-r from-blue-400 via-violet-500 to-blue-500 transition-[width] duration-150"
-        style={{ width: progress + "%" }}
-      />
-    </div>
-  );
-}
-
-function BackToTop() {
-  const [visible, setVisible] = useState(false);
-
-  useEffect(() => {
-    const onScroll = () => setVisible(window.scrollY > 500);
-    window.addEventListener("scroll", onScroll);
-    onScroll();
-    return () => window.removeEventListener("scroll", onScroll);
-  }, []);
-
-  return (
-    <button
-      onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
-      className={`fixed bottom-6 right-6 z-50 w-12 h-12 flex items-center justify-center rounded-xl bg-gradient-to-r from-blue-500 to-violet-500 text-black shadow-lg shadow-blue-500/30 hover:shadow-xl hover:shadow-blue-500/40 hover:-translate-y-1 hover:scale-110 transition-all cursor-pointer ${
-        visible ? "opacity-100 translate-y-0" : "opacity-0 pointer-events-none translate-y-4"
-      }`}
-      aria-label="Back to top"
-    >
-      <FaArrowUp size={18} />
-    </button>
-  );
-}
-
-export default function App() {
-  return (
-    <div className="min-h-screen bg-bg text-text">
-      <ScrollProgress />
+    <>
       <Navbar />
-      <main>
+      <main id="main-content">
         <Hero />
-        <About />
-        <Experience />
+        <Capabilities />
+        <FeaturedProjects />
         <Projects />
+        {commercialPreview && Services && DemoShowcase ? (
+          <Suspense fallback={<div className="page-container preview-loading" role="status">{t("loadingPreview")}</div>}>
+            <>
+              <Services />
+              <DemoShowcase />
+              <Process />
+            </>
+          </Suspense>
+        ) : (
+          <>
+            <Process />
+          </>
+        )}
+        <About />
         <Skills />
+        <Experience />
         <EducationCertifications />
+        {commercialPreview && PricingEstimator && (
+          <Suspense fallback={<div className="page-container preview-loading" role="status">{t("loadingPreview")}</div>}>
+            <PricingEstimator />
+          </Suspense>
+        )}
+        <FAQ />
         <Contact />
       </main>
       <Footer />
-      <BackToTop />
-    </div>
+    </>
+  );
+});
+
+export default function App() {
+  const [theme, setTheme] = useState("dark");
+  const [language, setLanguage] = useState("en");
+  const [pathname, setPathname] = useState(window.location.pathname.replace(/\/+$/, "") || "/");
+  const commercialPreview = commercialPreviewEnabled;
+  const t = useCallback(
+    (key) => translations[language]?.[key] || translations.en[key] || key,
+    [language],
+  );
+
+  useEffect(() => {
+    const updatePath = () => setPathname(window.location.pathname.replace(/\/+$/, "") || "/");
+    window.addEventListener("popstate", updatePath);
+    return () => window.removeEventListener("popstate", updatePath);
+  }, []);
+
+  useEffect(() => {
+    document.documentElement.dataset.theme = theme;
+    document.documentElement.lang = language;
+  }, [language, theme]);
+
+  const contextValue = {
+    theme,
+    setTheme,
+    language,
+    setLanguage,
+    t,
+    commercialPreview,
+  };
+
+  const projectMatch = pathname.match(/^\/projects\/([^/]+)$/);
+  const activeProject = projectMatch
+    ? projects.find((project) => project.slug === decodeURIComponent(projectMatch[1]))
+    : null;
+
+  if (projectMatch && activeProject) {
+    return (
+      <PortfolioProvider value={contextValue}>
+        <PageMetadata
+          title={`${activeProject.name} — Mitranjan Kumar`}
+          description={activeProject.shortDescription}
+          path={`/projects/${activeProject.slug}/`}
+          image={activeProject.screenshots[0]?.src || "/og-image.svg"}
+        />
+        <Navbar />
+        <main id="main-content">
+          <ProjectDetail project={activeProject} />
+        </main>
+        <Footer />
+      </PortfolioProvider>
+    );
+  }
+
+  if (pathname !== "/" && pathname !== "/index.html") {
+    return (
+      <PortfolioProvider value={contextValue}>
+        <PageMetadata
+          title={`Page not found — Mitranjan Kumar`}
+          description={t("notFoundDescription")}
+          path={`${pathname}/`}
+        />
+        <Navbar />
+        <main id="main-content">
+          <NotFound />
+        </main>
+        <Footer />
+      </PortfolioProvider>
+    );
+  }
+
+  return (
+    <PortfolioProvider value={contextValue}>
+      <PageMetadata
+        title="Mitranjan Kumar — Web Developer & AI Automation Builder"
+        description="Mitranjan Kumar builds websites, AI-assisted applications, and digital products. Explore verified projects, academic work, and experiments."
+        path="/"
+      />
+      <HomePage />
+    </PortfolioProvider>
   );
 }
