@@ -150,8 +150,9 @@ export default function App() {
   }, []);
 
   useEffect(() => {
-    document.documentElement.dataset.theme = theme;
-    document.documentElement.lang = language;
+    const root = document.documentElement;
+    if (root.dataset.theme !== theme) root.dataset.theme = theme;
+    if (root.lang !== language) root.lang = language;
   }, [language, theme]);
 
   const contextValue = {
