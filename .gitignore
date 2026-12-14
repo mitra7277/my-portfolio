@@ -2,3 +2,38 @@ node_modules/
 dist/
 .env
 .env.local
+
+# Local browser profiles, caches, sessions, and diagnostic captures
+.chrome-debug/
+.chrome-debug-shot/
+**/.chrome-debug/
+**/.chrome-debug-shot/
+**/browser-profile/
+**/browser-profiles/
+**/chrome-profile/
+**/chrome-profiles/
+**/Cache/
+**/Code Cache/
+**/GPUCache/
+**/DawnCache/
+**/GrShaderCache/
+**/Local Storage/
+**/Session Storage/
+**/Sessions/
+**/Crashpad/
+**/Cookies
+**/Cookies-journal
+**/Login Data
+**/Login Data-journal
+**/Web Data
+**/Web Data-journal
+
+# Environment files and private signing credentials
+.env*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+*.jks
+*.keystore
