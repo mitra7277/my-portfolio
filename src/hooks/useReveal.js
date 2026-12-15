@@ -54,32 +54,28 @@ export default function useReveal() {
       { threshold: 0.08, rootMargin: "0px 0px -6% 0px" },
     );
 
-    const observe = (item) => {
-      if (item.dataset.motionReveal === "visible") return;
-      const bounds = item.getBoundingClientRect();
-      if (bounds.width === 0 || bounds.height === 0 || bounds.top <= window.innerHeight) {
-        item.dataset.motionReveal = "visible";
-        return;
-      }
+    const scan = (nodes) => {
+      const candidates = [];
+      nodes.forEach((node) => {
+        if (!(node instanceof Element)) return;
+        if (node.matches(revealSelector)) candidates.push(node);
+        candidates.push(...node.querySelectorAll(revealSelector));
+      });
 
-      if (!item.dataset.motionReveal) {
+      candidates.forEach((item) => {
+        if (item.dataset.motionReveal) return;
         const siblings = Array.from(item.parentElement?.children || []);
         const index = siblings.indexOf(item);
         item.style.setProperty("--motion-reveal-delay", `${(index % 4) * 55}ms`);
         item.dataset.motionReveal = "pending";
-      }
-      observer.observe(item);
+        observer.observe(item);
+      });
     };
 
-    const scan = (node) => {
-      if (!(node instanceof Element)) return;
-      if (node.matches(revealSelector)) observe(node);
-      node.querySelectorAll(revealSelector).forEach(observe);
-    };
-
-    scan(root);
+    scan([root]);
     const mutations = new MutationObserver((records) => {
-      records.forEach((record) => record.addedNodes.forEach(scan));
+      const addedNodes = records.flatMap((record) => Array.from(record.addedNodes));
+      scan(addedNodes);
     });
     mutations.observe(root, { childList: true, subtree: true });
 
