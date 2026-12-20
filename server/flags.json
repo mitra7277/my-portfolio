@@ -1,0 +1,9 @@
+{
+  "clientAuthentication": false,
+  "projectManagement": false,
+  "livePayments": false,
+  "novaBazaarCheckout": false,
+  "notifications": false,
+  "cloudFileStorage": false,
+  "liveMessaging": false
+}

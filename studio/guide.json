@@ -1,0 +1,944 @@
+[
+  {
+    "num": "01",
+    "title": "Website Development",
+    "description": "We build websites for businesses, shops, blogs and more.",
+    "names": [
+      "Business Website Development",
+      "E-commerce Website Development",
+      "Portfolio Website",
+      "Landing Page Development",
+      "Blog Website",
+      "Educational Website",
+      "Job Portal Development",
+      "Real Estate Website",
+      "Booking Website",
+      "Membership Website",
+      "Website Redesign",
+      "Website Bug Fixing",
+      "Website Maintenance",
+      "Website Optimization"
+    ]
+  },
+  {
+    "num": "02",
+    "title": "Software & Application Development",
+    "description": "Custom software, mobile apps, dashboards and APIs made to order.",
+    "names": [
+      "Web Application Development",
+      "Android Application Development",
+      "iOS Application Development",
+      "Desktop Application Development",
+      "Custom Software Development",
+      "SaaS Application Development",
+      "CRM Software Development",
+      "ERP Software Development",
+      "Admin Dashboard Development",
+      "API Development",
+      "API Integration",
+      "Database Development",
+      "Software Testing",
+      "Software Maintenance"
+    ]
+  },
+  {
+    "num": "03",
+    "title": "Browser Extension Development",
+    "description": "Small add-on tools that live inside Chrome, Firefox or Edge.",
+    "names": [
+      "Chrome Extension Development",
+      "Firefox Extension Development",
+      "Edge Extension Development",
+      "AI Browser Extensions",
+      "Productivity Extensions",
+      "Automation Extensions",
+      "Custom Browser Tools",
+      "Extension Maintenance",
+      "Extension Bug Fixing"
+    ]
+  },
+  {
+    "num": "04",
+    "title": "Data Entry & Data Management",
+    "description": "Typing, cleaning and organizing data accurately in Excel or databases.",
+    "names": [
+      "Online Data Entry",
+      "Excel Data Entry",
+      "Data Collection",
+      "Data Processing",
+      "Data Formatting",
+      "Data Cleaning",
+      "Data Validation",
+      "Data Deduplication",
+      "Data Conversion",
+      "Data Extraction",
+      "Database Management",
+      "Data Organization",
+      "Data Migration",
+      "Web Data Research"
+    ]
+  },
+  {
+    "num": "05",
+    "title": "Data Analytics & Data Science",
+    "description": "Turning raw numbers into insights that help a business decide.",
+    "names": [
+      "Data Analysis",
+      "Business Data Analysis",
+      "Sales Data Analysis",
+      "Marketing Data Analysis",
+      "Financial Data Analysis",
+      "Customer Data Analysis",
+      "Exploratory Data Analysis (EDA)",
+      "Statistical Analysis",
+      "Predictive Analytics",
+      "Descriptive Analytics",
+      "Diagnostic Analytics",
+      "Data Visualization",
+      "Data Interpretation",
+      "Trend Analysis",
+      "Customer Segmentation",
+      "Data Reporting",
+      "Performance Analysis",
+      "KPI Analysis",
+      "A/B Test Analysis",
+      "Data Forecasting"
+    ]
+  },
+  {
+    "num": "06",
+    "title": "Business Intelligence & Reporting",
+    "description": "Live dashboards and reports so owners see their business at a glance.",
+    "names": [
+      "Power BI Dashboard Development",
+      "Tableau Dashboard Development",
+      "Excel Dashboard Development",
+      "Business Intelligence Reporting",
+      "KPI Dashboard Creation",
+      "Sales Dashboard",
+      "Marketing Dashboard",
+      "Financial Dashboard",
+      "Interactive Reports",
+      "Automated Reporting",
+      "Data Storytelling",
+      "Management Reports"
+    ]
+  },
+  {
+    "num": "07",
+    "title": "Data Tools & Technologies",
+    "description": "The tools we use to work with data every day.",
+    "names": [
+      "Microsoft Excel",
+      "Google Sheets",
+      "SQL",
+      "MySQL",
+      "PostgreSQL",
+      "Python for Data Analysis",
+      "Pandas",
+      "NumPy",
+      "Power BI",
+      "Tableau",
+      "Looker Studio",
+      "Data Visualization Tools",
+      "Database Querying"
+    ]
+  },
+  {
+    "num": "08",
+    "title": "Digital Marketing",
+    "description": "Promoting a brand online so more people find and trust it.",
+    "names": [
+      "Digital Marketing Strategy",
+      "Online Brand Promotion",
+      "Social Media Marketing",
+      "Search Engine Marketing",
+      "Performance Marketing",
+      "Affiliate Marketing",
+      "Influencer Marketing",
+      "Content Marketing",
+      "Email Marketing",
+      "Mobile Marketing",
+      "Local Digital Marketing",
+      "B2B Marketing",
+      "B2C Marketing",
+      "Marketing Campaign Management"
+    ]
+  },
+  {
+    "num": "09",
+    "title": "Performance Marketing & Paid Advertising",
+    "description": "Paid ads on Google, Facebook, Instagram and more, tracked by results.",
+    "names": [
+      "Performance Marketing Campaigns",
+      "Google Ads Management",
+      "Facebook Ads Management",
+      "Instagram Ads Management",
+      "YouTube Ads Management",
+      "LinkedIn Ads Management",
+      "TikTok Ads Management",
+      "Display Advertising",
+      "Search Advertising",
+      "Shopping Ads",
+      "App Install Campaigns",
+      "Lead Generation Campaigns",
+      "Conversion Campaigns",
+      "Retargeting Campaigns",
+      "Remarketing Campaigns",
+      "Media Buying",
+      "Ad Budget Management",
+      "Ad Campaign Optimization",
+      "ROAS Optimization",
+      "CPA Optimization",
+      "CPC Optimization",
+      "CPM Optimization",
+      "CTR Optimization",
+      "Conversion Rate Optimization",
+      "A/B Testing for Ads",
+      "Ad Performance Reporting"
+    ]
+  },
+  {
+    "num": "10",
+    "title": "SEO & Search Marketing",
+    "description": "Helping a website appear on the first page of Google.",
+    "names": [
+      "Search Engine Optimization",
+      "On-Page SEO",
+      "Off-Page SEO",
+      "Technical SEO",
+      "Local SEO",
+      "International SEO",
+      "E-commerce SEO",
+      "YouTube SEO",
+      "Keyword Research",
+      "Competitor SEO Analysis",
+      "Backlink Research",
+      "Website SEO Audit",
+      "SEO Content Optimization",
+      "Search Console Management",
+      "Google Business Profile Optimization",
+      "SEO Reporting"
+    ]
+  },
+  {
+    "num": "11",
+    "title": "Social Media Management",
+    "description": "Running Instagram, Facebook, LinkedIn and other pages for a brand.",
+    "names": [
+      "Instagram Management",
+      "Facebook Page Management",
+      "LinkedIn Management",
+      "YouTube Channel Management",
+      "Pinterest Management",
+      "X (Twitter) Management",
+      "Social Media Strategy",
+      "Content Calendar Creation",
+      "Post Scheduling",
+      "Community Management",
+      "Social Media Engagement",
+      "Social Media Analytics",
+      "Audience Growth Strategy",
+      "Social Media Reporting"
+    ]
+  },
+  {
+    "num": "12",
+    "title": "Lead Generation & Sales",
+    "description": "Finding and qualifying potential customers for a business.",
+    "names": [
+      "B2B Lead Generation",
+      "B2C Lead Generation",
+      "LinkedIn Lead Generation",
+      "Email Lead Generation",
+      "Local Business Lead Generation",
+      "Prospect Research",
+      "Contact List Building",
+      "Lead Qualification",
+      "Lead Nurturing",
+      "Sales Funnel Creation",
+      "Sales Pipeline Management",
+      "CRM Management",
+      "Appointment Setting",
+      "Sales Research",
+      "Customer Acquisition"
+    ]
+  },
+  {
+    "num": "13",
+    "title": "AI & Machine Learning Services",
+    "description": "Smart AI tools: chatbots, agents, content and image generation.",
+    "names": [
+      "AI Chatbot Development",
+      "AI Agent Development",
+      "AI Workflow Automation",
+      "AI Integration",
+      "AI Prompt Engineering",
+      "Generative AI Solutions",
+      "AI Content Generation",
+      "AI Image Generation",
+      "AI Video Generation",
+      "AI Video Creation",
+      "AI Voice Generation",
+      "Machine Learning Models",
+      "Natural Language Processing",
+      "Recommendation Systems",
+      "AI Data Analysis",
+      "AI-Powered Business Tools",
+      "AI Document Processing"
+    ]
+  },
+  {
+    "num": "14",
+    "title": "Business & Workflow Automation",
+    "description": "Making repetitive tasks run by themselves to save time and money.",
+    "names": [
+      "Business Process Automation",
+      "Email Automation",
+      "WhatsApp Automation",
+      "CRM Automation",
+      "Google Sheets Automation",
+      "Excel Automation",
+      "Form Automation",
+      "Lead Automation",
+      "Social Media Automation",
+      "Reporting Automation",
+      "Workflow Integration",
+      "No-Code Automation",
+      "API-Based Automation",
+      "Zapier Automation",
+      "Make.com Automation",
+      "n8n Automation"
+    ]
+  },
+  {
+    "num": "15",
+    "title": "Graphic Design",
+    "description": "Logos, posters, banners and all kinds of creative visuals.",
+    "names": [
+      "Logo Design",
+      "Brand Identity Design",
+      "Banner Design",
+      "Poster Design",
+      "Flyer Design",
+      "Brochure Design",
+      "Business Card Design",
+      "Social Media Graphics",
+      "Infographic Design",
+      "Presentation Design",
+      "Advertisement Creative Design",
+      "UI Graphics",
+      "Packaging Design",
+      "YouTube Thumbnail Design"
+    ]
+  },
+  {
+    "num": "16",
+    "title": "Photo Editing & Image Services",
+    "description": "Making photos clean, sharp and ready for use.",
+    "names": [
+      "Professional Photo Editing",
+      "Background Removal",
+      "Background Replacement",
+      "Image Retouching",
+      "Product Photo Editing",
+      "Image Enhancement",
+      "Color Correction",
+      "Photo Restoration",
+      "Image Resizing",
+      "Image Cropping",
+      "AI Photo Editing",
+      "Portrait Editing",
+      "Real Estate Photo Editing",
+      "E-commerce Image Editing",
+      "Image Compression"
+    ]
+  },
+  {
+    "num": "17",
+    "title": "Content Writing & Copywriting",
+    "description": "Clear, engaging writing for websites, ads, blogs and emails.",
+    "names": [
+      "Blog Writing",
+      "Article Writing",
+      "SEO Content Writing",
+      "Website Content Writing",
+      "Product Description Writing",
+      "Advertising Copywriting",
+      "Sales Copywriting",
+      "Email Copywriting",
+      "Social Media Caption Writing",
+      "Technical Writing",
+      "Business Writing",
+      "Script Writing",
+      "E-book Writing",
+      "Proofreading",
+      "Content Editing"
+    ]
+  },
+  {
+    "num": "18",
+    "title": "E-commerce & Online Store Management",
+    "description": "Setting up and running online stores and product listings.",
+    "names": [
+      "Shopify Store Development",
+      "WooCommerce Store Development",
+      "Amazon Product Listing",
+      "Flipkart Product Listing",
+      "Meesho Product Listing",
+      "Product Research",
+      "Product Uploading",
+      "Product Description Writing",
+      "Inventory Management",
+      "Order Management",
+      "Store Optimization",
+      "E-commerce SEO",
+      "Store Management",
+      "Product Image Optimization"
+    ]
+  },
+  {
+    "num": "19",
+    "title": "Virtual Assistant & Administrative Services",
+    "description": "Remote office help: emails, calendars, research and paperwork.",
+    "names": [
+      "Virtual Assistant",
+      "Administrative Assistance",
+      "Email Management",
+      "Calendar Management",
+      "Appointment Scheduling",
+      "Online Research",
+      "Document Management",
+      "Customer Support",
+      "Data Management",
+      "CRM Data Entry",
+      "Online Form Management",
+      "Business Assistance",
+      "Project Coordination"
+    ]
+  },
+  {
+    "num": "20",
+    "title": "Customer Support & Communication",
+    "description": "Answering customers by email, chat and tickets.",
+    "names": [
+      "Email Customer Support",
+      "Live Chat Support",
+      "Technical Customer Support",
+      "Social Media Customer Support",
+      "Customer Query Management",
+      "Ticket Management",
+      "Help Desk Support",
+      "Customer Feedback Management",
+      "Customer Relationship Management",
+      "Online Community Support"
+    ]
+  },
+  {
+    "num": "21",
+    "title": "Email Marketing & CRM",
+    "description": "Email campaigns and customer databases that bring buyers back.",
+    "names": [
+      "Email Campaign Creation",
+      "Newsletter Design",
+      "Email Automation",
+      "Email Template Design",
+      "Email List Management",
+      "Email Segmentation",
+      "Email Deliverability Support",
+      "CRM Setup",
+      "CRM Customization",
+      "CRM Data Management",
+      "Customer Retention Campaigns",
+      "Marketing Automation"
+    ]
+  },
+  {
+    "num": "22",
+    "title": "WordPress & CMS Services",
+    "description": "Building and fixing sites on WordPress, Wix, Webflow and more.",
+    "names": [
+      "WordPress Website Setup",
+      "WordPress Theme Customization",
+      "WordPress Plugin Setup",
+      "WordPress Bug Fixing",
+      "WordPress Maintenance",
+      "Webflow Website Development",
+      "Wix Website Development",
+      "Squarespace Website Development",
+      "CMS Management",
+      "Website Migration",
+      "Website Speed Optimization"
+    ]
+  },
+  {
+    "num": "23",
+    "title": "UI/UX & Product Design",
+    "description": "Designing apps and websites that look good and are easy to use.",
+    "names": [
+      "UI Design",
+      "UX Design",
+      "Website UI Design",
+      "Mobile App UI Design",
+      "Wireframing",
+      "Prototyping",
+      "Figma Design",
+      "User Research",
+      "Usability Testing",
+      "User Journey Mapping",
+      "Design System Creation",
+      "Landing Page Design"
+    ]
+  },
+  {
+    "num": "24",
+    "title": "Digital Products & Publishing",
+    "description": "Ebooks, planners and templates that can be sold online again and again.",
+    "names": [
+      "eBook Creation",
+      "Kindle eBook Formatting",
+      "EPUB Conversion",
+      "PDF Design",
+      "Digital Planner Creation",
+      "Notion Template Creation",
+      "Printable Products",
+      "Digital Workbook Creation",
+      "Online Course Materials",
+      "Product Cover Design",
+      "Digital Product Publishing",
+      "Product Listing Optimization"
+    ]
+  },
+  {
+    "num": "25",
+    "title": "Cloud, Hosting & Deployment",
+    "description": "Putting a website or app live on the internet and keeping it safe.",
+    "names": [
+      "Website Hosting Setup",
+      "Domain Configuration",
+      "DNS Configuration",
+      "Vercel Deployment",
+      "Firebase Hosting",
+      "Netlify Deployment",
+      "Cloud Hosting Setup",
+      "Website Migration",
+      "SSL Configuration",
+      "Deployment Troubleshooting",
+      "Website Backup",
+      "Basic Server Management"
+    ]
+  },
+  {
+    "num": "26",
+    "title": "Software Testing & Quality Assurance",
+    "description": "Finding bugs before customers do.",
+    "names": [
+      "Manual Software Testing",
+      "Website Testing",
+      "Mobile App Testing",
+      "Functional Testing",
+      "Regression Testing",
+      "UI Testing",
+      "Usability Testing",
+      "Bug Reporting",
+      "Test Case Creation",
+      "API Testing",
+      "Cross-Browser Testing",
+      "Quality Assurance"
+    ]
+  },
+  {
+    "num": "27",
+    "title": "Cybersecurity & Website Security",
+    "description": "Keeping websites and data protected (only with owner permission).",
+    "names": [
+      "Basic Website Security Audit",
+      "Website Security Configuration",
+      "SSL Setup",
+      "Security Updates",
+      "Access Control Configuration",
+      "Backup & Recovery Setup",
+      "Security Best Practices Review",
+      "Vulnerability Assessment (with authorization)",
+      "Security Monitoring Setup"
+    ]
+  },
+  {
+    "num": "28",
+    "title": "Market Research & Business Analysis",
+    "description": "Studying the market, competitors and customers before a business decides.",
+    "names": [
+      "Market Research",
+      "Competitor Analysis",
+      "Industry Research",
+      "Product Research",
+      "Customer Research",
+      "Target Audience Research",
+      "Market Trend Analysis",
+      "Business Opportunity Research",
+      "Business Data Analysis",
+      "Pricing Research",
+      "SWOT Analysis",
+      "Business Performance Reporting"
+    ]
+  },
+  {
+    "num": "29",
+    "title": "Translation & Transcription",
+    "description": "Hindi-English translation, typing and turning audio into text.",
+    "names": [
+      "Hindi to English Translation",
+      "English to Hindi Translation",
+      "Audio Transcription",
+      "Video Transcription",
+      "Subtitle Translation",
+      "Document Translation",
+      "Hindi Typing",
+      "English Typing",
+      "Proofreading",
+      "Voice-to-Text Conversion"
+    ]
+  },
+  {
+    "num": "30",
+    "title": "Presentation & Document Creation",
+    "description": "Professional slides, proposals, reports and resumes.",
+    "names": [
+      "PowerPoint Presentation",
+      "Business Proposal",
+      "Company Profile",
+      "Business Report",
+      "Project Documentation",
+      "Resume & CV Design",
+      "PDF Editing",
+      "Excel Report Creation",
+      "Professional Document Formatting",
+      "Research Report Preparation"
+    ]
+  },
+  {
+    "num": "31",
+    "title": "No-Code & Low-Code Development",
+    "description": "Building apps and websites quickly without heavy coding.",
+    "names": [
+      "No-Code Website Development",
+      "No-Code App Development",
+      "Bubble Development",
+      "Glide App Development",
+      "Airtable Setup",
+      "Notion Workspace Setup",
+      "Webflow Development",
+      "Form Builder Setup",
+      "No-Code Dashboard Creation",
+      "Workflow Automation"
+    ]
+  },
+  {
+    "num": "32",
+    "title": "Online Education & E-learning",
+    "description": "Websites, videos and quizzes for online courses.",
+    "names": [
+      "Online Course Website",
+      "Learning Management System Setup",
+      "Course Material Creation",
+      "Online Quiz Development",
+      "Educational Presentation",
+      "Learning Content Formatting",
+      "Student Dashboard Development",
+      "Online Tutoring Support"
+    ]
+  },
+  {
+    "num": "33",
+    "title": "Affiliate & Creator Economy Services",
+    "description": "Helping creators and affiliates grow and earn online.",
+    "names": [
+      "Affiliate Website Development",
+      "Affiliate Marketing Setup",
+      "Affiliate Product Research",
+      "Affiliate Content Creation",
+      "Influencer Campaign Research",
+      "Creator Portfolio Development",
+      "Sponsorship Research",
+      "Creator Social Media Management",
+      "YouTube Monetization Assistance"
+    ]
+  },
+  {
+    "num": "34",
+    "title": "Finance & Business Data Support",
+    "description": "Expense tracking, budgets, invoices and financial reports.",
+    "names": [
+      "Financial Data Entry",
+      "Expense Tracking",
+      "Budget Spreadsheet Creation",
+      "Invoice Management",
+      "Financial Reporting",
+      "Sales Tracking",
+      "Revenue Dashboard",
+      "Business Expense Analysis",
+      "Basic Bookkeeping Support",
+      "Financial Data Visualization"
+    ]
+  },
+  {
+    "num": "35",
+    "title": "Specialized Online Services",
+    "description": "Tracking, analytics, public data collection and online reputation.",
+    "names": [
+      "Web Scraping (where legally permitted)",
+      "Public Data Collection",
+      "Online Directory Creation",
+      "Digital Asset Management",
+      "Website Monetization Setup",
+      "Ad Network Integration",
+      "Analytics Integration",
+      "Google Analytics Setup",
+      "Google Tag Manager Setup",
+      "Conversion Tracking",
+      "Pixel Installation",
+      "Event Tracking",
+      "Website Traffic Analysis",
+      "Online Reputation Management",
+      "Digital Consultancy"
+    ]
+  },
+  {
+    "num": "36",
+    "title": "Game Development",
+    "description": "Fun games for browsers, phones and computers, with websites to launch them.",
+    "names": [
+      "2D Game Development",
+      "3D Browser Game Development",
+      "Unity Game Development",
+      "Web Game Development (HTML5 / Next.js)",
+      "Mobile Game Development",
+      "Game UI Design",
+      "Game Website Creation",
+      "Game Bug Fixing & Testing",
+      "Multiplayer Game Setup",
+      "Game Monetization Setup"
+    ]
+  },
+  {
+    "num": "37",
+    "title": "Bots for Telegram, WhatsApp & Discord",
+    "description": "Automatic assistants that reply to people inside chat apps.",
+    "names": [
+      "Telegram Bot Development",
+      "Discord Bot Development",
+      "WhatsApp Business Bot Setup",
+      "Quiz & Exam Preparation Bots",
+      "Customer Support Bots",
+      "Lead Capture Bots",
+      "Bot Hosting & Maintenance",
+      "Channel & Group Automation",
+      "Payment & Subscription Bots",
+      "AI-Powered Q&A Bots"
+    ]
+  },
+  {
+    "num": "38",
+    "title": "Python Scripting & Automation",
+    "description": "Small custom programs that do boring jobs in seconds.",
+    "names": [
+      "Python Automation Scripts",
+      "Excel & CSV Automation Scripts",
+      "File Renaming & Organizing Tools",
+      "Email & Report Auto-Sender",
+      "Web Scraping Scripts (where legally permitted)",
+      "PDF Processing Tools",
+      "Bulk Image Processing Tools",
+      "Custom Command-Line Tools",
+      "Scheduled Task Automation",
+      "Script Debugging & Optimization"
+    ]
+  },
+  {
+    "num": "39",
+    "title": "Data Engineering & Databases",
+    "description": "Building the pipes and storage that keep business data flowing.",
+    "names": [
+      "ETL Pipeline Building",
+      "Data Warehouse Setup",
+      "BigQuery & Snowflake Basics",
+      "Database Design",
+      "SQL Query Optimization",
+      "Data Pipeline Automation",
+      "Dataset Preparation for ML",
+      "Big Data Cleaning",
+      "API Data Collection",
+      "Database Backup & Migration"
+    ]
+  },
+  {
+    "num": "40",
+    "title": "AI Training, Annotation & Evaluation",
+    "description": "Labeling data and checking AI answers so AI models get smarter.",
+    "names": [
+      "Image Annotation",
+      "Text Annotation",
+      "Audio Labeling",
+      "Video Labeling",
+      "Dataset Creation",
+      "AI Response Evaluation",
+      "Prompt Testing",
+      "Data Quality Review",
+      "Chatbot Conversation Testing",
+      "Multilingual (Hindi-English) Data Support"
+    ]
+  },
+  {
+    "num": "41",
+    "title": "Machine Learning Projects & Deployment",
+    "description": "End-to-end ML models, from data to a working web app.",
+    "names": [
+      "Prediction Model Development",
+      "Classification Models",
+      "Regression Models",
+      "Loan & Credit Prediction Models",
+      "Recommendation Engines",
+      "Computer Vision Projects",
+      "NLP Projects",
+      "Model Deployment (Streamlit / Flask)",
+      "Model Tuning & Improvement",
+      "ML Report & Documentation"
+    ]
+  },
+  {
+    "num": "42",
+    "title": "Audio, Voice & Podcast Services",
+    "description": "Clean audio, voice-overs and podcast editing.",
+    "names": [
+      "Podcast Editing",
+      "Voice-Over Recording",
+      "Audio Cleaning & Noise Removal",
+      "Background Music Selection",
+      "Audiobook Editing",
+      "Jingle & Intro Creation",
+      "AI Voice Cloning (with permission)",
+      "Audio Transcription Sync",
+      "Voice Assistant Scripts",
+      "Sound Effects Editing"
+    ]
+  },
+  {
+    "num": "43",
+    "title": "3D Design & Animation",
+    "description": "3D models, product renders and animated explainer videos.",
+    "names": [
+      "3D Modeling",
+      "Product 3D Rendering",
+      "2D Animation",
+      "Explainer Video Animation",
+      "Logo Animation",
+      "Character Design",
+      "Game Asset Creation",
+      "Architectural Visualization",
+      "Motion Poster Design",
+      "Whiteboard Animation"
+    ]
+  },
+  {
+    "num": "44",
+    "title": "DevOps, GitHub & Version Control",
+    "description": "Organizing code safely so teams can build and ship without chaos.",
+    "names": [
+      "GitHub Repository Setup",
+      "Git Workflow Setup",
+      "CI/CD Pipeline Setup",
+      "Docker Containerization",
+      "Cloud Server Setup (AWS / Azure / GCP Basics)",
+      "Environment & Config Setup",
+      "Code Review Support",
+      "Open-Source Contribution",
+      "README & Project Documentation",
+      "Release Management"
+    ]
+  },
+  {
+    "num": "45",
+    "title": "App Store Optimization & App Marketing",
+    "description": "Helping an app rank higher and get more downloads.",
+    "names": [
+      "App Store Optimization (ASO)",
+      "Play Store Listing Creation",
+      "App Screenshot Design",
+      "App Description Writing",
+      "App Keyword Research",
+      "App Review Management",
+      "App Landing Page",
+      "App Analytics Setup",
+      "Beta Testing Coordination",
+      "App Launch Support"
+    ]
+  },
+  {
+    "num": "46",
+    "title": "Selling Digital Products (Etsy, Gumroad)",
+    "description": "Creating and selling planners, templates and bundles worldwide.",
+    "names": [
+      "Etsy Shop Setup",
+      "Gumroad Store Setup",
+      "Canva Template Creation",
+      "Digital Planner Design",
+      "Wedding & Event Planner Bundles",
+      "Excel & Google Sheets Templates",
+      "Product Mockup Creation",
+      "Listing SEO & Tags",
+      "Shop Branding (Logo, Banner, Cover)",
+      "Printable & Worksheet Bundles"
+    ]
+  },
+  {
+    "num": "47",
+    "title": "Tutoring, Mentoring & Career Support",
+    "description": "Teaching coding and exams, and helping students prepare for jobs.",
+    "names": [
+      "Programming Tutoring",
+      "DSA & Interview Coaching",
+      "Data Science Mentoring",
+      "Resume & LinkedIn Review",
+      "Mock Interview Practice",
+      "MCQ & Question Bank Creation",
+      "Study Notes & Cheat Sheets",
+      "Exam Preparation Content (GATE etc.)",
+      "Project Guidance for Students",
+      "English Speaking Practice Support"
+    ]
+  },
+  {
+    "num": "48",
+    "title": "HR, Recruitment & Remote Team Support",
+    "description": "Helping companies hire and manage people remotely.",
+    "names": [
+      "Resume Screening",
+      "Job Posting Creation",
+      "Candidate Sourcing",
+      "Interview Scheduling",
+      "Onboarding Documentation",
+      "HR Data Entry",
+      "Employee Records Management",
+      "Talent Pool Research",
+      "Offer Letter Formatting",
+      "Remote Team Coordination"
+    ]
+  },
+  {
+    "num": "49",
+    "title": "IT Support & Tech Help",
+    "description": "Remote help for computers, software and account setup.",
+    "names": [
+      "Remote PC Troubleshooting",
+      "Software Installation Help",
+      "Windows & Linux Setup",
+      "Email & Account Setup",
+      "Printer & Network Basics",
+      "Data Backup Guidance",
+      "Tech Training for Beginners",
+      "Antivirus & Cleanup Help",
+      "Google Workspace Setup",
+      "Microsoft 365 Setup"
+    ]
+  }
+]

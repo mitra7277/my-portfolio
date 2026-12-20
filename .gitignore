@@ -37,3 +37,7 @@ dist/
 *.pfx
 *.jks
 *.keystore
+
+commercial-dist/
+local-preview/
+.netlify/

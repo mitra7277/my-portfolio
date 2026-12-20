@@ -10,9 +10,16 @@
     "test": "node --test",
     "qa:browser": "node scripts/browser-qa.js",
     "capture:projects": "node scripts/capture-project-screenshots.js",
-    "validate:links": "node scripts/validate-project-links.js"
+    "validate:links": "node scripts/validate-project-links.js",
+    "studio": "vite --config studio/vite.config.js --mode private",
+    "commercial": "vite build --config studio/vite.config.js && node scripts/pages.js",
+    "local": "vite build --config studio/vite.config.js --mode private && node scripts/pages.js private"
   },
   "dependencies": {
+    "@fontsource-variable/inter": "^5.3.2",
+    "@fontsource-variable/manrope": "^5.3.2",
+    "lucide-react": "^1.94.0",
+    "pdf-lib": "^1.17.1",
     "react": "^18.3.1",
     "react-dom": "^18.3.1",
     "react-icons": "^5.3.0"
@@ -21,7 +28,9 @@
     "@axe-core/playwright": "^4.14.1",
     "@tailwindcss/vite": "^4.0.0",
     "@vitejs/plugin-react": "^4.3.1",
+    "lighthouse": "^13.9.1",
     "playwright": "^1.66.0",
+    "prettier": "^3.10.3",
     "tailwindcss": "^4.0.0",
     "vite": "^6.0.0"
   }
