@@ -10,6 +10,7 @@ test("Multilingual, fuzzy, follow-up and fallback rules", () => {
   assert.equal(respond("mujhe kirana dukaan ke liye stock chahiye").j, 1);
   const first = respond("salon websiet");
   assert(first.items.some((x) => x.name.includes("Website")));
+  assert.deepEqual(respond("Pricing", first).ids, first.ids);
   assert.equal(respond("kitna", first).j, 0);
   assert.equal(respond("डेमो", first).tool, "/industries/salon-parlour");
   assert(respond("zzzzzzzz").unknown);

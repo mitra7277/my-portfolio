@@ -148,7 +148,7 @@ export function respond(input, prev = {}) {
     price ||
     demo ||
     w.some((x) => ["more", "other", "details", "aur", "और"].includes(x));
-  const reuse = follow && !ranked.length && industry < 0;
+  const reuse = follow && industry < 0 && (!ranked.length || (terms.length === 1 && price));
   const j = reuse ? (prev.j ?? -1) : industry;
   const ids = reuse ? prev.ids || [] : ranked.slice(0, 3).map((r) => r.x.id);
   const items = ids
