@@ -189,7 +189,41 @@ export default function App() {
     if (root.dataset.theme !== theme) root.dataset.theme = theme;
     if (root.lang !== language) root.lang = language;
   }, [language, theme]);
-
+  useEffect(() => {
+    const media = window.matchMedia("(hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)");
+    if (!media.matches) return undefined;
+    const aura = document.createElement("div");
+    aura.className = "pointer-aura";
+    aura.setAttribute("aria-hidden", "true");
+    document.body.appendChild(aura);
+    let x = 0, y = 0, tx = 0, ty = 0, frame = 0, initialized = false;
+    const tick = () => {
+      x += (tx - x) * .22; y += (ty - y) * .22;
+      aura.style.transform = `translate3d(${x}px, ${y}px, 0)`;
+      if (Math.abs(tx - x) + Math.abs(ty - y) > .2) frame = requestAnimationFrame(tick);
+      else frame = 0;
+    };
+    const move = (event) => {
+      if (document.documentElement.dataset.motionPaused === "true") { aura.classList.remove("is-visible"); return; }
+      tx = event.clientX; ty = event.clientY;
+      if (!initialized) { x = tx; y = ty; initialized = true; }
+      aura.classList.add("is-visible");
+      aura.classList.toggle("is-interactive", event.target instanceof Element && !!event.target.closest("a, button, [role='button'], input, select, textarea, summary"));
+      if (!frame) frame = requestAnimationFrame(tick);
+    };
+    const hide = () => aura.classList.remove("is-visible");
+    document.addEventListener("pointermove", move, { passive: true });
+    document.addEventListener("pointerleave", hide);
+    window.addEventListener("blur", hide);
+    return () => {
+      cancelAnimationFrame(frame);
+      document.removeEventListener("pointermove", move);
+      document.removeEventListener("pointerleave", hide);
+      window.removeEventListener("blur", hide);
+      aura.remove();
+    };
+  }, []);
+  
   const contextValue = {
     theme,
     setTheme,
