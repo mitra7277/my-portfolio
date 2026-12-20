@@ -1628,3 +1628,17 @@ dialog:has(.assistant) {
   .studio-pointer-aura.is-visible { opacity: 1; }
   .studio-pointer-aura.is-active::before { transform: scale(1.35); border-color: rgba(147, 72, 216, .9); box-shadow: 0 0 24px rgba(147, 72, 216, .45); }
 }
+
+/* Scroll-led section motion; content remains visible when motion is off. */
+@keyframes studioSectionReveal { from { opacity: .35; translate: 0 48px; } to { opacity: 1; translate: 0 0; } }
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) and (min-width: 781px) {
+    [data-pause="no"] .block > .between, [data-pause="no"] .block .grid > *, [data-pause="no"] .block > .card { animation: studioSectionReveal linear both; animation-timeline: view(); animation-range: entry 0% cover 25%; }
+  }
+}
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  [data-pause="no"] .card.lift { transition: transform .45s cubic-bezier(.2,.7,.2,1), box-shadow .45s ease, border-color .45s ease; }
+  [data-pause="no"] .card.lift:hover { transform: translateY(-8px); box-shadow: 0 22px 48px rgba(57,72,216,.17); }
+  [data-pause="no"] .card.lift h3 { transition: transform .45s cubic-bezier(.2,.7,.2,1); }
+  [data-pause="no"] .card.lift:hover h3 { transform: translateX(8px); }
+}
