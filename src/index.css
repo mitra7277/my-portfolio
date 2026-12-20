@@ -1095,3 +1095,15 @@ html[data-motion-paused="true"] .hero-scroll .scroll-line {
   html:not([data-motion-paused="true"]) main { animation: page-arrive .6s cubic-bezier(.2,.7,.2,1) both; }
   @keyframes page-arrive { from { opacity: .82; transform: translateY(12px); } to { opacity: 1; transform: translateY(0); } }
 }
+
+/* More expressive section motion, with visible fallback and existing pause controls. */
+@keyframes portfolioScrollReveal { from { opacity: .35; translate: 0 48px; } to { opacity: 1; translate: 0 0; } }
+@media (prefers-reduced-motion: no-preference) {
+  html:not([data-motion-paused="true"]) [data-motion-reveal="pending"] { translate: 0 42px; }
+  html:not([data-motion-paused="true"]) [data-motion-reveal="visible"] { transition: opacity .7s ease, translate .8s cubic-bezier(.2,.7,.2,1); }
+}
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    html:not([data-motion-paused="true"]) [data-motion-reveal="visible"] { animation: portfolioScrollReveal linear both; animation-timeline: view(); animation-range: entry 0% cover 25%; }
+  }
+}
