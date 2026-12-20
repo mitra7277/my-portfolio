@@ -11,7 +11,7 @@ import { projects } from "../src/data/projects.js";
 const local = process.argv[2] === "private";
 const dir = local ? "local-preview" : "commercial-dist";
 const url =
-  process.env.DEPLOY_PRIME_URL || process.env.URL || "http://127.0.0.1:4288";
+  process.env.URL || process.env.DEPLOY_PRIME_URL || "http://127.0.0.1:4288";
 const origin = new URL(url).origin;
 const template = fs.readFileSync(dir + "/index.html", "utf8");
 const esc = (s) =>
