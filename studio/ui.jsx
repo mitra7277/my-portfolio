@@ -75,14 +75,33 @@ export function Tools() {
 }
 export function Modal({ title, close, children }) {
   const ref = useRef();
-  useEffect(() => {
+  React.useLayoutEffect(() => {
     const d = ref.current;
+    const opener = document.activeElement;
     d.showModal();
-    return () => d.close();
+    return () => {
+      d.close();
+      if (opener?.isConnected) opener.focus({ preventScroll: true });
+    };
   }, []);
+  function cycleFocus(event) {
+    if (event.key !== "Tab") return;
+    const controls = [
+      ...ref.current.querySelectorAll(
+        'button:enabled, input:enabled, a[href], select:enabled, textarea:enabled, summary, [tabindex="0"]',
+      ),
+    ].filter((node) => node.getClientRects().length);
+    const first = controls[0],
+      last = controls.at(-1);
+    if (event.target === (event.shiftKey ? first : last)) {
+      event.preventDefault();
+      (event.shiftKey ? last : first).focus();
+    }
+  }
   return (
     <dialog
       ref={ref}
+      onKeyDown={cycleFocus}
       aria-label={title}
       onCancel={close}
       onClick={(e) => {

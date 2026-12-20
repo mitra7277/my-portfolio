@@ -96,6 +96,18 @@ async function suite() {
   await see("43%");
   await p.locator(".legend").last().click();
   await see("57%");
+  const opener = button("New quotation");
+  await opener.focus();
+  await p.keyboard.press("Enter");
+  await p.locator("dialog").waitFor();
+  for (const k of ["Shift+Tab", ...Array(9).fill("Tab")]) {
+    await p.keyboard.press(k);
+    assert(await p.evaluate(() => !!document.activeElement.closest("dialog")));
+  }
+  await esc();
+  await p.locator("dialog").waitFor({ state: "detached" });
+  assert(await opener.evaluate((el) => document.activeElement === el));
+  note("Dialog keyboard traversal and focus restoration");
   await click("New quotation");
   await p.locator("dialog button.outline").first().click();
   await click("Approve & generate demo invoice");
