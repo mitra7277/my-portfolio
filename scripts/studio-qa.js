@@ -10,6 +10,7 @@ import {
   servicePath,
 } from "../studio/data.js";
 import { projects } from "../src/data/projects.js";
+const base = process.env.QA_URL || "http://127.0.0.1:4288";
 const out = process.env.QA_DIR || "../verification";
 fs.mkdirSync(out, { recursive: true });
 const b = await chromium.launch({ channel: "chrome" }),
@@ -28,7 +29,11 @@ p.on("console", (m) => {
     errors.push(m.text().slice(0, 200));
 });
 p.on("request", (r) => {
-  if (r.url().startsWith("http") && !r.url().startsWith("http://127.0.0.1:42"))
+  if (
+    r.url().startsWith("http") &&
+    !r.url().startsWith("http://127.0.0.1:42") &&
+    new URL(r.url()).origin !== base
+  )
     errors.push("External request");
 });
 const button = (n) => p.getByRole("button", { name: n, exact: true }).first(),
@@ -41,9 +46,7 @@ const note = (s) => {
   console.log(s);
 };
 const go = async (url, privateBuild = false) => {
-  const r = await p.goto(
-    "http://127.0.0.1:" + (privateBuild ? 4289 : 4288) + url,
-  );
+  const r = await p.goto((privateBuild ? "http://127.0.0.1:4289" : base) + url);
   assert.equal(r.status(), 200);
   await p.locator("main").waitFor();
   await p.evaluate(() => document.fonts.ready);
@@ -256,6 +259,21 @@ async function suite() {
   await fill("goal", "salon website");
   await click("Ask");
   await see("These services");
+  await p.locator("dialog").getByText("Pricing", { exact: true }).click();
+  await see("Starter website estimate");
+  await p.locator("dialog").getByRole("checkbox").check();
+  assert(
+    decodeURIComponent(
+      await p.locator("dialog a.primary").getAttribute("href"),
+    ).includes("salon website"),
+  );
+  await shot("assistant");
+  await audit("Service assistant");
+  await esc();
+  await p.reload();
+  await click("Service assistant");
+  await see("Starter website estimate");
+  await click("Clear conversation");
   await esc();
   note(
     "Home, Hindi switch, menu, directory persistence, cart, estimate, PDF, wizard back, chatbot, WhatsApp encoding and email draft",
@@ -303,7 +321,7 @@ async function suite() {
   await click("Reset Demo");
   await click("Restore sample data");
   await see("Work queue");
-  const response = await p.goto("http://127.0.0.1:4288/admin-demo");
+  const response = await p.goto(base + "/admin-demo");
   assert.equal(response.status(), 404);
   await see("Page not found");
   note("All 11 admin editors, analytics, reset and commercial admin 404");
