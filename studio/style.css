@@ -1605,3 +1605,16 @@ footer .row {
 dialog:has(.assistant) {
   animation: rise 0.25s ease;
 }
+
+/* Subtle studio motion, with existing pause and reduced-motion controls preserved. */
+.heroArt .orbit::after { content: ""; position: absolute; right: 0; top: 50%; width: 9px; height: 9px; border-radius: 50%; background: #e6efff; box-shadow: 0 0 0 5px #ffffff22, 0 0 22px #d5e4ff; pointer-events: none; }
+@keyframes studioOrbit { from { transform: rotate(-35deg); } to { transform: rotate(325deg); } }
+@keyframes studioModelDrift { 0%, 100% { transform: rotate(-6deg) translate(5%, -2%); } 50% { transform: rotate(-5deg) translate(5%, -4%); } }
+@keyframes studioGlassDrift { 0%, 100% { transform: rotate(-10deg); } 50% { transform: rotate(-8deg) translateY(-5px); } }
+@keyframes studioIntro { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: translateY(0); } }
+@media (prefers-reduced-motion: no-preference) and (min-width: 781px) {
+  .hero > .stack { animation: studioIntro .7s cubic-bezier(.2, .7, .2, 1) both; }
+  .heroArt .orbit { animation: studioOrbit 36s linear infinite; }
+  .heroArt .model { animation: studioModelDrift 8s ease-in-out infinite; }
+  .heroArt .glass { animation: studioGlassDrift 10s ease-in-out infinite; }
+}
