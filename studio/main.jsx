@@ -12,7 +12,7 @@ const local =
 const Admin =
   import.meta.env.MODE === "private" ? lazy(() => import("./Admin")) : null;
 function Root() {
-  const [night, setNight] = store("night", false),
+  const [night, setNight] = store("night", true),
     [pause, setPause] = store("pause", false),
     [hi, setHi] = store("hi", false);
   useEffect(() => { if (pause) return; const media = window.matchMedia("(hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)"); const aura = document.createElement("div"); aura.className = "studio-pointer-aura"; aura.setAttribute("aria-hidden", "true"); document.body.appendChild(aura); let frame = 0; const move = (event) => { if (event.pointerType !== "mouse" || !media.matches) return; cancelAnimationFrame(frame); frame = requestAnimationFrame(() => { aura.style.setProperty("--pointer-x", `${event.clientX}px`); aura.style.setProperty("--pointer-y", `${event.clientY}px`); aura.classList.add("is-visible"); aura.classList.toggle("is-active", Boolean(event.target.closest?.("a, button, input, select, textarea, summary, [role='button']"))); }); }; const hide = () => aura.classList.remove("is-visible"); window.addEventListener("pointermove", move, { passive: true }); window.addEventListener("blur", hide); document.addEventListener("pointerleave", hide); return () => { cancelAnimationFrame(frame); window.removeEventListener("pointermove", move); window.removeEventListener("blur", hide); document.removeEventListener("pointerleave", hide); aura.remove(); }; }, [pause]);
