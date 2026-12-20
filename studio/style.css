@@ -1621,3 +1621,10 @@ dialog:has(.assistant) {
 
 @keyframes studioSpark { 0%, 100% { left: 50%; top: 6%; } 12.5% { left: 80%; top: 10%; } 25% { left: 93%; top: 50%; } 37.5% { left: 80%; top: 88%; } 50% { left: 50%; top: 93%; } 62.5% { left: 20%; top: 88%; } 75% { left: 6%; top: 50%; } 87.5% { left: 20%; top: 10%; } }
 @media (prefers-reduced-motion: no-preference) and (min-width: 781px) { .heroArt .orbit::after { right: 20%; } .heroArt::after { content: ""; position: absolute; z-index: 3; left: 50%; top: 6%; width: 7px; height: 7px; border-radius: 50%; background: #e6efff; box-shadow: 0 0 5px #fff, 0 0 18px #d5e4ff; pointer-events: none; animation: studioSpark 22s linear infinite; } }
+
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .studio-pointer-aura { position: fixed; left: 0; top: 0; width: 100px; height: 100px; z-index: 9999; pointer-events: none; opacity: 0; border-radius: 50%; transform: translate3d(var(--pointer-x, -200px), var(--pointer-y, -200px), 0) translate(-50%, -50%); transition: opacity .25s ease; will-change: transform, opacity; background: radial-gradient(circle, rgba(70, 85, 232, .18), rgba(147, 72, 216, .09) 35%, transparent 70%); }
+  .studio-pointer-aura::before { content: ""; position: absolute; inset: 32px; border: 1px solid rgba(96, 100, 221, .6); border-radius: 50%; box-shadow: 0 0 18px rgba(147, 72, 216, .3); transform: scale(.75); transition: transform .35s cubic-bezier(.2, .7, .2, 1), border-color .35s, box-shadow .35s; }
+  .studio-pointer-aura.is-visible { opacity: 1; }
+  .studio-pointer-aura.is-active::before { transform: scale(1.35); border-color: rgba(147, 72, 216, .9); box-shadow: 0 0 24px rgba(147, 72, 216, .45); }
+}
