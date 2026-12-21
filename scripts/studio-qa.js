@@ -31,7 +31,7 @@ p.on("console", (m) => {
 p.on("request", (r) => {
   if (
     r.url().startsWith("http") &&
-    !r.url().startsWith("http://127.0.0.1:42") &&
+    !r.url().startsWith("http://127.0.0.1:") &&
     new URL(r.url()).origin !== base
   )
     errors.push("External request");
@@ -46,7 +46,7 @@ const note = (s) => {
   console.log(s);
 };
 const go = async (url, privateBuild = false) => {
-  const r = await p.goto((privateBuild ? "http://127.0.0.1:4289" : base) + url);
+  const r = await p.goto((privateBuild ? process.env.PRIVATE_URL || "http://127.0.0.1:4289" : base) + url);
   assert.equal(r.status(), 200);
   await p.locator("main").waitFor();
   await p.evaluate(() => document.fonts.ready);
@@ -88,10 +88,10 @@ async function suite() {
   await audit("Client desktop");
   await click("Collapse sidebar");
   await click("Expand sidebar");
-  await click("Dark mode");
-  await shot("dark");
-  await audit("Client dark");
   await click("Light mode");
+  await shot("light");
+  await audit("Client light");
+  await click("Dark mode");
   await click("Pause motion");
   assert.equal(await p.locator("html").getAttribute("data-pause"), "yes");
   await click("Resume motion");
@@ -200,6 +200,16 @@ async function suite() {
   await esc();
   await go("/services");
   await audit("Directory");
+  await p.getByLabel("Search services").fill("किराने की दुकान में सामान का हिसाब");
+  await see("KhataSaathi · Kirana");
+  await p.getByLabel("Compare",{exact:true}).first().check()
+  await p.getByLabel("Compare",{exact:true}).nth(1).check()
+  await see("2/3")
+  await click("Clear")
+  await p.getByLabel("Search services").fill("novabazar")
+  await see("NovaBazaar")
+  note("Unified Hindi retail, service comparison and product typo")
+
   await p.getByLabel("Search services").fill("Business Website Development");
   await click("List view");
   await p.reload();
@@ -325,7 +335,7 @@ async function suite() {
   assert.equal(response.status(), 404);
   await see("Page not found");
   note("All 11 admin editors, analytics, reset and commercial admin 404");
-  for (const w of [320, 390, 768, 1024, 1440]) {
+  for (const w of [320, 360, 390, 768, 1024, 1440]) {
     await p.setViewportSize({ width: w, height: 844 });
     for (const url of [
       "/",
@@ -345,6 +355,20 @@ async function suite() {
         )
       )
         errors.push("overflow " + url + " " + w);
+      if(url==="/"){
+        const rect=await p.locator(".floating").boundingBox()
+        assert(rect.y+rect.height<=844-78)
+        await click("Service assistant")
+        await fill("goal","kirana dukaan stock management")
+        await click("Ask")
+        await p.locator("dialog").getByText(/Kirana/).last().waitFor()
+        assert(!(await p.locator("dialog").innerText()).includes("Marketing Campaign Management"))
+        assert(await p.locator("dialog").evaluate(d=>d.scrollWidth<=d.clientWidth+1))
+        await esc()
+        if(w<=1024){await click("Open menu");await see("Browse all 599");await esc()}
+      }
+      if(url==="/pricing") {await p.getByLabel("Project size").selectOption("starter");await p.getByLabel("Pages").fill("2")}
+      if(url==="/client-demo")assert(await p.locator(".scroll").evaluate(d=>{d.scrollLeft=1000;return d.scrollWidth<=d.clientWidth||d.scrollLeft>0}))
       if (w === 390 && ["/", "/client-demo"].includes(url)) {
         await shot(url === "/" ? "mobile-home" : "mobile-client");
         await audit("Mobile " + url);
@@ -360,7 +384,7 @@ async function suite() {
       }
     }
   }
-  note("40 page-width combinations, mobile menus and Escape");
+  note("48 page-width combinations, mobile menus and Escape");
   for (const s of [
     ...catalog.map(servicePath),
     ...categories.map((c) => "/category/" + c.slug),

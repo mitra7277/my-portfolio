@@ -144,6 +144,11 @@ export default function Chat({ brief }) {
                               "ये सेवाएँ आपके लिए उपयोगी हो सकती हैं।",
                             )
                           )}
+                          {r.links.map((x) => (
+                            <a key={x.path} className="text" href={x.path}>
+                              {x.name} ↗
+                            </a>
+                          ))}
                           {r.items.map((x) => (
                             <a
                               key={x.id}

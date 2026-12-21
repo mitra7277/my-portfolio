@@ -1,3 +1,4 @@
+import { discover } from "./assistant";
 import React, { useState, lazy, Suspense } from "react";
 import {
   Logo,
@@ -165,7 +166,7 @@ function Header({ count }) {
             </nav>
           )}
           <a className="text" href="/services">
-            Browse all 599 services <ArrowRight />
+            {t("Browse all 599 services", "सभी 599 सेवाएँ देखें")} <ArrowRight />
           </a>
           <GroupLinks />
         </Modal>
@@ -179,25 +180,29 @@ function Hero() {
     <section className="hero">
       <div className="stack">
         <span className="eyebrow">
-          <em /> {t("Independent digital studio", "स्वतंत्र डिजिटल स्टूडियो")}
+          <em />{" "}
+          {t("Digital services & business solutions", "स्वतंत्र डिजिटल स्टूडियो")}
         </span>
         <h1>
-          {t("Digital tools for", "डिजिटल साधन")}
+          {t("Run your business", "आपका व्यवसाय")}
           <br />
-          <span>{t("real business.", "आपके व्यवसाय के लिए।")}</span>
+          <span>{t("your way.", "आपके तरीके से।")}</span>
         </h1>
         <p>
           {t(
-            "I’m Mitranjan. I build websites, AI assistants and custom software that help small teams sell online and manage daily work.",
-            "मैं मित्रंजन हूँ। छोटे व्यवसायों के लिए वेबसाइट, एआई सहायक और सॉफ्टवेयर बनाता हूँ।",
+            "From your first online store to a custom inventory dashboard, find tools that fit how your team works.",
+            "ऑनलाइन दुकान से लेकर स्टॉक के हिसाब तक, अपने काम के लिए सही आपका व्यवसाय खोजें।",
           )}
         </p>
         <div className="row wrap">
           <Link to="/services">{t("Explore services", "सेवाएँ देखें")}</Link>
-          <Link alt to="/discover">
-            {t("Find my solution", "मेरे लिए सुझाव")}
+          <Link alt to="/contact">
+            {t("Get a quote", "कोटेशन माँगें")}
           </Link>
         </div>
+        <a className="text" href="/discover">
+          {t("Find my solution", "मेरे लिए सुझाव")} →
+        </a>
       </div>
       <a className="heroArt" href="/client-demo">
         <div className="orbit" />
@@ -254,6 +259,26 @@ function Section({ title, to, children }) {
     </section>
   );
 }
+// Native lazy loading may fetch several large cards on a slow connection.
+function ProjectShot({ shot }) {
+  const ref = React.useRef(null);
+  React.useEffect(() => {
+    const image = ref.current;
+    if (!window.IntersectionObserver) {
+      image.src = shot.src;
+      return;
+    }
+    const observer = new IntersectionObserver(([entry]) => {
+      if (!entry.isIntersecting) return;
+      image.src = shot.src;
+      observer.disconnect();
+    }, { rootMargin: "360px" });
+    observer.observe(image);
+    return () => observer.disconnect();
+  }, [shot.src]);
+  return <img ref={ref} className="shot" width={shot.width} height={shot.height}
+    decoding="async" alt={shot.alt} />;
+}
 function Projects({ items = projects }) {
   return (
     <div className="grid">
@@ -264,7 +289,7 @@ function Projects({ items = projects }) {
           className="card stack lift"
         >
           {x.screenshots[0] && (
-            <img loading="lazy" className="shot" {...x.screenshots[0]} />
+            <ProjectShot shot={x.screenshots[0]} />
           )}
           <State>{x.status}</State>
           <h3>
@@ -369,6 +394,25 @@ function Home() {
   return (
     <>
       <Hero />
+      <form
+        className="finder row"
+        onSubmit={(e) => {
+          e.preventDefault();
+          location.href =
+            "/services?q=" + encodeURIComponent(e.target.elements.q.value);
+        }}
+      >
+        <Search />
+        <input
+          name="q"
+          aria-label={t("Find a solution", "समाधान खोजें")}
+          placeholder={t(
+            "Search services, products or demos…",
+            "सेवाएँ, उत्पाद या डेमो खोजें…",
+          )}
+        />
+        <button className="primary">{t("Search", "खोजें")}</button>
+      </form>
       <Section title={t("Popular services", "लोकप्रिय सेवाएँ")} to="/services">
         <GroupLinks short />
       </Section>
@@ -388,6 +432,20 @@ function Home() {
           )}
         />
       </Section>
+      <div className="card between">
+        <h2>
+          {t("Track delivery, revisions and invoices", "प्रोजेक्ट और बिल देखें")}
+        </h2>
+        <Link alt to="/client-demo">
+          {t("Try the client portal", "क्लाइंट डेमो")}
+        </Link>
+      </div>
+      <div className="card between">
+        <h2>
+          {t("What could your website cost?", "वेबसाइट की लागत कितनी होगी?")}
+        </h2>
+        <Link to="/pricing">{t("Build an estimate", "अनुमान लगाएँ")}</Link>
+      </div>
       <Section title={t("Working together", "हमारी प्रक्रिया")}>
         <div className="grid">
           {[
@@ -402,12 +460,6 @@ function Home() {
           ))}
         </div>
       </Section>
-      <div className="card between">
-        <h2>
-          {t("What could your website cost?", "वेबसाइट की लागत कितनी होगी?")}
-        </h2>
-        <Link to="/pricing">{t("Build an estimate", "अनुमान लगाएँ")}</Link>
-      </div>
       <Section title={t("Common questions", "सामान्य प्रश्न")}>
         {[
           [
@@ -431,6 +483,15 @@ function Home() {
       </Section>
       <div className="between block">
         <h2>{t("Tell me about your project", "अपने प्रोजेक्ट के बारे में बताएँ")}</h2>
+        <a
+          className="text"
+          href={whatsapp(
+            businessNumber,
+            "Hello, I would like to discuss a project.",
+          )}
+        >
+          WhatsApp ↗
+        </a>
         <Link to="/contact">{t("Get in touch", "संपर्क करें")}</Link>
       </div>
     </>
@@ -450,16 +511,17 @@ function Directory({ cart, add, cat }) {
       more(24);
     };
   const q = get("q").trim().toLowerCase();
-  const results = catalog.filter(
+  const [comp, compare] = store("compare", []),
+    [recent] = store("recent", []);
+  const found = q ? discover(q) : { services: catalog, links: [] };
+  const links =
+    cat || get("group") || get("cat") || get("status") ? [] : found.links;
+  const results = found.services.filter(
     (x) =>
       (!cat || cat.num === x.num) &&
       (!get("group") || get("group") === String(x.group)) &&
       (!get("cat") || get("cat") === x.num) &&
-      (!get("status") || get("status") === x.status) &&
-      [x.name, x.category, x.description, x.use, x.technologies]
-        .join(" ")
-        .toLowerCase()
-        .includes(q),
+      (!get("status") || get("status") === x.status),
   );
   const shown = results.slice(0, limit);
   return (
@@ -496,14 +558,17 @@ function Directory({ cart, add, cat }) {
                 label="Service group"
                 value={get("group")}
                 onChange={(v) => update("group", v)}
-                items={[["", "All groups"], ...groups.map(([n], j) => [j, n])]}
+                items={[
+                  ["", t("All groups", "सभी समूह")],
+                  ...groups.map(([n], j) => [j, n]),
+                ]}
               />
               <Select
                 label="Category"
                 value={get("cat")}
                 onChange={(v) => update("cat", v)}
                 items={[
-                  ["", "All categories"],
+                  ["", t("All categories", "सभी श्रेणियाँ")],
                   ...categories.map((c) => [c.num, c.title]),
                 ]}
               />
@@ -514,7 +579,7 @@ function Directory({ cart, add, cat }) {
             value={get("status")}
             onChange={(v) => update("status", v)}
             items={[
-              ["", "Any availability"],
+              ["", t("Any availability", "सभी स्थितियाँ")],
               "Available for enquiry",
               "Consultation",
               "Planned",
@@ -538,45 +603,135 @@ function Directory({ cart, add, cat }) {
           </Icon>
         </div>
       </div>
-      {!shown.length && (
-        <Empty>No services found. Try a broader term or reset filters.</Empty>
+      {links.length > 0 && (
+        <div className="grid">
+          {links.map((l) => (
+            <a
+              key={l.path}
+              className={"card stack lift " + (l.demo ? "retail" : "")}
+              href={l.path}
+            >
+              <small>
+                {l.demo
+                  ? t("Interactive prototype", "इंटरैक्टिव डेमो")
+                  : t("Product or project", "उत्पाद या प्रोजेक्ट")}
+              </small>
+              <h3>{l.name} ↗</h3>
+              {l.demo && (
+                <span>
+                  {needs[industries.findIndex((n) => l.path.endsWith(slug(n)))]}
+                </span>
+              )}
+            </a>
+          ))}
+        </div>
       )}
-      {categories.map((c) => {
-        const list = shown.filter((x) => x.num === c.num);
-        return list.length ? (
-          <details open key={c.num}>
-            <summary>
-              {c.title} ({results.filter((x) => x.num === c.num).length})
-            </summary>
-            <div className={get("view") === "list" ? "stack" : "grid"}>
-              {list.map((x) => (
-                <article
-                  className={
-                    "card " +
-                    (get("view") === "list" ? "between" : "stack lift")
-                  }
-                  key={x.id}
-                >
+      {!q && !cat && (
+        <div className="row wrap">
+          <b>
+            {recent.length
+              ? t("Recently viewed", "हाल ही में देखा")
+              : t("Popular", "लोकप्रिय")}
+          </b>
+          {(recent.length ? recent : ["01-01", "01-02", "01-09"])
+            .map((id) => catalog.find((x) => x.id === id))
+            .filter(Boolean)
+            .map((x) => (
+              <a className="chip" key={x.id} href={servicePath(x)}>
+                {x.name}
+              </a>
+            ))}
+        </div>
+      )}
+      {comp.length > 0 && (
+        <section className="stack">
+          <div className="between">
+            <h2>
+              {t("Compare services", "सेवाओं की तुलना")} · {comp.length}/3
+            </h2>
+            <button onClick={() => compare([])}>{t("Clear", "हटाएँ")}</button>
+          </div>
+          <div className="grid">
+            {catalog
+              .filter((x) => comp.includes(x.id))
+              .map((x) => (
+                <article key={x.id} className="card stack">
+                  <h3>{x.name}</h3>
                   <State>{x.status}</State>
-                  <h3>
-                    <a href={servicePath(x)}>{x.name} ↗</a>
-                  </h3>
-                  <button className="text" onClick={() => add(x)}>
-                    {cart.includes(x.id)
-                      ? "Remove from project"
-                      : t("Add to project", "प्रोजेक्ट में जोड़ें")}
+                  <p>{x.deliverables}</p>
+                  <b>{x.pricing}</b>
+                  <button
+                    className="text"
+                    onClick={() => compare(comp.filter((k) => k !== x.id))}
+                  >
+                    {t("Remove", "हटाएँ")}
                   </button>
                 </article>
               ))}
-            </div>
-            {!cat && (
-              <a className="text" href={"/category/" + c.slug}>
-                Explore category ↗
-              </a>
-            )}
-          </details>
-        ) : null;
-      })}
+          </div>
+        </section>
+      )}
+      {!shown.length && !links.length && (
+        <Empty>
+          {t(
+            "No matches. Try a shorter phrase or reset filters.",
+            "कोई परिणाम नहीं। छोटा शब्द खोजें या फ़िल्टर हटाएँ।",
+          )}
+        </Empty>
+      )}
+      {[...new Set(shown.map((x) => categories[Number(x.num) - 1]))].map(
+        (c) => {
+          const list = shown.filter((x) => x.num === c.num);
+          return list.length ? (
+            <details open key={c.num}>
+              <summary>
+                {c.title} ({results.filter((x) => x.num === c.num).length})
+              </summary>
+              <div className={get("view") === "list" ? "stack" : "grid"}>
+                {list.map((x) => (
+                  <article
+                    className={
+                      "card " +
+                      (get("view") === "list" ? "between" : "stack lift")
+                    }
+                    key={x.id}
+                  >
+                    <State>{x.status}</State>
+                    <h3>
+                      <a href={servicePath(x)}>{x.name} ↗</a>
+                    </h3>
+                    <label className="row">
+                      <input
+                        type="checkbox"
+                        checked={comp.includes(x.id)}
+                        disabled={comp.length >= 3 && !comp.includes(x.id)}
+                        onChange={() =>
+                          compare(
+                            comp.includes(x.id)
+                              ? comp.filter((k) => k !== x.id)
+                              : [...comp, x.id],
+                          )
+                        }
+                      />
+                      {t("Compare", "तुलना करें")}
+                    </label>
+                    <button className="text" onClick={() => add(x)}>
+                      {cart.includes(x.id)
+                        ? "Remove from project"
+                        : t("Add to project", "प्रोजेक्ट में जोड़ें")}
+                    </button>
+                  </article>
+                ))}
+              </div>
+              {!cat && (
+                <a className="text" href={"/category/" + c.slug}>
+                  Explore category ↗
+                </a>
+              )}
+            </details>
+          ) : null;
+        },
+      )}
       {results.length > limit && (
         <button className="outline" onClick={() => more(limit + 24)}>
           {t("Show more services", "और सेवाएँ देखें")}
@@ -590,6 +745,10 @@ function Directory({ cart, add, cat }) {
 }
 function Detail({ x, cart, add, summary }) {
   const { t } = useUI();
+  const [, remember] = store("recent", []);
+  React.useEffect(() => {
+    remember((old) => [x.id, ...old.filter((k) => k !== x.id)].slice(0, 4));
+  }, [x.id]);
   const examples = projects.filter((p) => x.projects.includes(p.slug));
   return (
     <div className="stack">
@@ -599,7 +758,7 @@ function Detail({ x, cart, add, summary }) {
       <h1>{x.name}</h1>
       <State>{x.status}</State>
       <p>
-        {x.use}. {x.description}
+        {x.use}. {x.scope ? null : x.description}
       </p>
       {x.demo && <Link to={x.demo}>View booking prototype</Link>}
       <div className="row wrap">
@@ -619,12 +778,13 @@ function Detail({ x, cart, add, summary }) {
       </div>
       <div className="grid">
         {[
-          ["Possible deliverables", x.deliverables],
+          [t("Possible deliverables", "क्या मिलेगा"), x.deliverables],
           [
-            "What to share",
-            "Your goal, audience, examples and preferred timeline. Use redacted samples only.",
+            t("What to share", "क्या साझा करें"),
+            x.scope?.input ||
+              "Your goal, audience, examples and preferred timeline. Use redacted samples only.",
           ],
-          ["Possible tools", x.technologies],
+          [t("Possible tools", "संभावित तकनीक"), x.technologies],
         ].map(([n, v]) => (
           <div className="card stack" key={n}>
             <h3>{n}</h3>
@@ -635,8 +795,9 @@ function Detail({ x, cart, add, summary }) {
       <details open>
         <summary>What does the quote cover?</summary>
         <p>
-          Scope and revisions are agreed in writing. Hosting, licenses,
-          advertising spend and ongoing support are excluded unless specified.
+          {x.scope && <strong>{x.scope.exclude} </strong>}Scope and revisions
+          are agreed in writing. Hosting, licenses, advertising spend and
+          ongoing support are excluded unless specified.
         </p>
       </details>
       <details>

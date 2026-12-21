@@ -11,7 +11,7 @@ import { projects } from "../src/data/projects.js";
 const local = process.argv[2] === "private";
 const dir = local ? "local-preview" : "commercial-dist";
 const url =
-  process.env.URL || process.env.DEPLOY_PRIME_URL || "http://127.0.0.1:4288";
+  process.env.DEPLOY_PRIME_URL || process.env.URL || "http://127.0.0.1:4288";
 const origin = new URL(url).origin;
 const template = fs.readFileSync(dir + "/index.html", "utf8");
 const esc = (s) =>
@@ -64,20 +64,19 @@ function page(
     '"><script type="application/ld+json">' +
     ld +
     "</script>" +
-    (!index || local ? '<meta name="robots" content="noindex,follow">' : "");
+    (!index || local || process.env.CONTEXT !== "production"
+      ? '<meta name="robots" content="noindex,follow">'
+      : "");
   const assets = fs.readdirSync(dir + "/assets");
   const hints =
     assets
-      .filter(
-        (x) =>
-          x.startsWith(route === "/client-demo" ? "Portal-" : "Site-") ||
-          x.startsWith("send-") ||
-          x.startsWith("estimate-"),
+      .filter((x) =>
+        (route === "/" && x.startsWith("estimate-")) || x.startsWith(route === "/client-demo" ? "Portal-" : "Site-"),
       )
       .map((x) => '<link rel="modulepreload" href="/assets/' + x + '">')
       .join("") +
     assets
-      .filter((x) => x.includes("-latin-wght-normal-"))
+      .filter((x) => x.startsWith("inter-latin-wght-normal-") || (route === "/" && x.startsWith("manrope-latin-wght-normal-")))
       .map(
         (x) =>
           '<link rel="preload" href="/assets/' +
@@ -98,7 +97,13 @@ function page(
 for (const [r, t] of Object.entries(sitePages))
   page(r, t, undefined, r !== "/client-demo");
 for (const x of catalog)
-  page(servicePath(x), x.name, x.name + " · " + x.use, false, true);
+  page(
+    servicePath(x),
+    x.name,
+    x.name + " · " + x.use + (x.scope ? ". " + x.deliverables : ""),
+    false,
+    true,
+  );
 for (const x of categories)
   page("/category/" + x.slug, x.title, x.description, true, true);
 for (const x of industries) page("/industries/" + slug(x), x + " tools");

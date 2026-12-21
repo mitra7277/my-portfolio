@@ -1,3 +1,4 @@
+import { scopes } from "./scope.js";
 import guide from "./guide.json" with { type: "json" };
 import { services } from "../src/data/services.js";
 export const groups = [
@@ -126,8 +127,10 @@ export const catalog = categories.flatMap((c) =>
     const id = c.num + "-" + String(j + 1).padStart(2, "0");
     const g = groups[c.group],
       s = services[g[2]];
-    const projects =
-      id === "01-02"
+    const scope = scopes[id];
+    const projects = scope
+      ? [scope.project]
+      : id === "01-02"
         ? ["novabazaar"]
         : c.num === "03"
           ? ["changebeacon", "webfreedom-pro"]
@@ -143,9 +146,10 @@ export const catalog = categories.flatMap((c) =>
       group: c.group,
       description: c.description,
       subgroup: null,
-      deliverables: g[3],
+      scope,
+      deliverables: scope?.deliverables || g[3],
       technologies: g[4],
-      use: g[5],
+      use: scope?.use || g[5],
       projects,
       status: ["01-01", "01-03", "01-04", "01-11", "02-01"].includes(id)
         ? "Available for enquiry"
