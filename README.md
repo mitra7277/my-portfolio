@@ -1,39 +1,46 @@
-# Mitranjan Kumar — Portfolio
+# Mitranjan Kumar · Developer Portfolio
 
-A React 18 and Vite portfolio for verified projects, academic work, and product experiments. The redesign keeps the existing Vite architecture; it does not migrate the site to Next.js.
+React portfolio with project case studies, live demos and automated checks for project links and visibility.
 
-## Local development
+[Visit the portfolio](https://my-portfolio-five-flame-40.vercel.app/)
+
+![Mitranjan Kumar · Developer Portfolio interface](docs/screenshots/portfolio-after-desktop.png)
+
+Each project has a structured record that drives its card and detail page. A visitor can move from the problem statement to screenshots, a live demo or public source where available.
+
+## How it works
+
+- Keep project slugs, links and evidence together in a single JavaScript inventory.
+- Render case studies from reusable React components with a separate component for project visuals.
+- Check uniqueness, valid HTTPS links and visibility rules before building with Vite.
+
+## Run locally
+
+Use Node.js 22.23 or later in the 22.x line and npm. From the repository root run
 
 ```sh
 npm ci
 npm run dev
 ```
 
-The regular build hides commercial-preview sections:
+Use the local URL printed by Vite. Keep the default public build settings for this walkthrough.
 
-```sh
-npm run build
-npm run preview
-```
-
-To inspect draft service and pricing content locally, run Vite with `VITE_ENABLE_COMMERCIAL_PREVIEW=true`. The prices are non-binding draft examples and must remain private until approved. This build flag is a display gate, not an access-control mechanism; never put confidential information in the preview content.
-
-## Validation
+## Verify the result
 
 ```sh
 npm test
 npm run build
-npm run qa:browser
-npm run validate:links
-npm run capture:projects
+npm run preview
 ```
 
-Browser QA uses the installed Chrome executable. Set `CHROME_PATH` if Chrome is installed elsewhere, `PORTFOLIO_TEST_URL` to point the QA runner at a different local server, and `PORTFOLIO_BEFORE_URL` to capture a comparison baseline. `npm run capture:projects` takes screenshots from the live public demo URLs recorded for selected projects.
+Open a project from the gallery and refresh its detail page. Confirm that only the intended links and media appear. The unit tests check link structure. Live availability needs a separate check.
 
-## Project evidence
+## Code guide
 
-`src/data/projects.js` is the project inventory and source of truth for status labels, links, screenshots, and case-study content. Source links are intentionally omitted for projects whose public repositories contain data artifacts pending privacy review. Concept illustrations are labelled and are not represented as screenshots of finished products.
+See [project data](src/data/projects.js), [detail view](src/components/ProjectDetail.jsx), [inventory tests](src/data/projects.test.js) and [browser QA](scripts/browser-qa.js).
 
-## Deployment
+## Scope
 
-The redesign is on `feature/premium-portfolio-redesign`. Do not merge it into `main` or deploy it to production until the preview has been reviewed and approved. Vercel routing is configured for direct project-detail links. The public site's deployment, billing settings, and production functionality are not changed by this branch.
+The regular build keeps preview features disabled. Review screenshots and external destinations before making any new project record public.
+
+[Earlier build and maintenance notes](https://github.com/mitra7277/my-portfolio/blob/46ef2ca6c8044360ac5f3b84ca379ec154c93971/README.md)
