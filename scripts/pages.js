@@ -8,6 +8,7 @@ import {
   categories,
 } from "../studio/data.js";
 import { projects } from "../src/data/projects.js";
+import { renderPublicPage, categoryDescription } from "./seo-content.js";
 const local = process.argv[2] === "private";
 const dir = local ? "local-preview" : "commercial-dist";
 const url =
@@ -87,7 +88,8 @@ function page(
       .join("");
   const out = template
     .replace("</head>", hints + "</head>")
-    .replace(/<title>.*?<\/title>/, () => meta);
+    .replace(/<title>.*?<\/title>/, () => meta)
+    .replace('<div id="root"></div>', () => index ? '<div id="root">' + renderPublicPage(route, title, desc) + '</div>' : '<div id="root"></div>');
   if (route === "/404") fs.writeFileSync(dir + "/404.html", out);
   else {
     fs.mkdirSync(dir + route, { recursive: true });
@@ -106,7 +108,7 @@ for (const x of catalog)
     true,
   );
 for (const x of categories)
-  page("/category/" + x.slug, x.title, x.description, true, true);
+  page("/category/" + x.slug, x.title, categoryDescription(x), true, true);
 for (const x of industries) page("/industries/" + slug(x), x + " tools");
 for (const x of projects)
   page("/projects/" + x.slug, x.name, x.shortDescription, false);
