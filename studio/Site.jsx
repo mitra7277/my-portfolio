@@ -534,6 +534,7 @@ function Directory({ cart, add, cat }) {
             "49 श्रेणियों में 599 सेवाएँ। बुकिंग से पहले उपलब्धता की पुष्टि करें।",
           )}
       </p>
+      {!cat && <details className="card stack"><summary>Browse service categories</summary><ul>{categories.map(c => <li key={c.slug}><a href={"/category/" + c.slug + "/"}>{c.title}</a></li>)}</ul></details>}
       <div className="card stack">
         <input
           aria-label="Search services"
